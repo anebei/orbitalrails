@@ -1031,7 +1031,7 @@ const vis=r=>r&&r.width>0&&r.height>0&&r.bottom>6&&r.top<H-6&&r.right>6&&r.left<
 const box=r=>({x:r.left,y:r.top,w:r.width,h:r.height});
 function elR(sel,root){const e=(root||document).querySelector(sel);if(!e||e.closest('[hidden]'))return null;const r=e.getBoundingClientRect();return vis(r)?box(r):null}
 const hudR=sel=>()=>M.hidden?elR(sel):null;
-const winR=(sel,alt)=>()=>{if(M.hidden)return null;const c=M.firstElementChild;if(!c)return null;let r=null;
+const winR=(w,sel,alt)=>()=>{if(M.hidden)return null;const c=M.firstElementChild;if(!c||!c.classList.contains('w-'+w))return null;let r=null;
   for(const s of [].concat(sel)){const e=c.querySelector(s);if(e){const q=e.getBoundingClientRect(),cr=c.getBoundingClientRect();if(q.top>=cr.top-2&&q.bottom<=cr.bottom+2&&vis(q)){r=box(q);break}}}
   return r||(alt?elR(alt,c):null)};
 function spotR(o,k,rad){if(!o||!G||G.view!=='sys'||!M.hidden||k!==G.cur)return null;const [x,y]=w2s(o.x,o.y),r=Math.max(16,rad||0);
@@ -1044,17 +1044,17 @@ const TIP_AT={
   menu:{at:hudR('#bPause'),push:1},coBtn:{at:hudR('#bCo'),push:1},galaxy:{at:hudR('#bGal'),push:1},loss:{at:hudR('#bGal'),push:1},debt:{at:hudR('#bar .cash'),push:1},dock:{at:hudR('#bDock'),push:1},
   rail:{at:v=>{const r=v.r;if(!r||!G.rails.includes(r))return null;const a=G.by[r.a],b=G.by[r.b];return spotR({x:(a.x+b.x)/2,y:(a.y+b.y)/2},r.sys,18)}},
   route:{at:v=>{const t=v.t;return t&&G.trains.includes(t)&&t.state!=='jump'?spotR(t,sysOfT(t),18):null}},
-  contract:{at:v=>{const c=G.contracts.find(c=>c.p===v.o);return c?spotR(c.p,c.p.sys,c.p.R+14):null},alt:hudR('#bCo')},
-  reactor:{win:1,at:v=>{const t=v.t;if(!t||t.fault===null)return null;if(!M.hidden){const c=M.firstElementChild;return c&&c.querySelector('#fx')?winR('#fx')():null}
-    return spotR(t,sysOfT(t),18)||elR(`#chips [data-t="${t.id}"]`)},any:1},
+  contract:{at:v=>{const c=G.contracts.find(c=>c.p===v.o&&c.p.sys===G.cur)||G.contracts.find(c=>c.p.sys===G.cur);return c?spotR(c.p,c.p.sys,c.p.R+14):null}},
+  reactor:{at:v=>{if(!M.hidden){const c=M.firstElementChild;return c&&c.querySelector('#fx')?winR('train','#fx')():null}
+    for(const t of [v.t,...G.trains])if(t&&G.trains.includes(t)&&t.fault!==null){const r=spotR(t,sysOfT(t),18)||elR(`#chips [data-t="${t.id}"]`);if(r)return r}return null}},
   storm:{at:v=>{if(!G.sys[v.k].storm.on)return null;const r=G.rails.find(r=>r.sys===v.k&&stormed(G.by[r.a],G.by[r.b]));if(!r)return null;const a=G.by[r.a],b=G.by[r.b];return spotR({x:(a.x+b.x)/2,y:(a.y+b.y)/2},v.k,18)}},
   newPl:{at:v=>v.o&&G.pl.includes(v.o)?spotR(v.o,v.o.sys,v.o.R+14):null},
   newG:{at:v=>{const p=G.pl.find(p=>p.sys===v.k&&!p.gate&&!p.gold&&v.gs.some(g=>p.m[g].pr>0));return p?spotR(p,p.sys,p.R+14):null}},
   tortuga:{at:v=>{const b=G.bases.find(b=>b.sys===v.k);return b?spotR(b,b.sys,22):null}},
   raid:{at:v=>{const r=G.raiders.find(r=>r.sys===v.k)||null,b=G.bases.find(b=>b.sys===v.k);return spotR(r||b,v.k,r?16:22)}},
-  port:{win:1,at:winR('.mr.hd','h2')},prices:{win:1,at:v=>winR([`.mr:has([data-b="${v.g}"])`,'.mr.hd'],'h2')()},
-  yard:{win:1,at:winR('#bt','h2')},factory:{win:1,at:winR('[data-f]','h2')},train:{win:1,at:winR(['#ro','#st'],'h2')},
-  company:{win:1,at:winR('[data-go]','h2')},gate:{win:1,at:winR(['#gb','h3'],'h2')},workshop:{win:1,at:winR(['.li:has([data-up])'],'.art')}
+  port:{win:1,at:winR('port','.mr.hd')},prices:{win:1,at:v=>winR('port',`.mr:has([data-b="${v.g}"])`)()},
+  yard:{win:1,at:winR('port','#bt')},factory:{win:1,at:winR('port','[data-f]')},train:{win:1,at:winR('train',['#ro','#st'])},
+  company:{win:1,at:winR('company','[data-go]','h2')},gate:{win:1,at:winR('gate',['#gb','h3'],'h2')},workshop:{win:1,at:winR('workshop',['.li:has([data-up])'],'.art')}
 };
 const TIP_NOW=['port','prices','train','route','company','yard','factory','gate','workshop','dock','reactor','storm','tortuga','raid','debt','loss','galaxy','newPl','newG','contract','rail'];
 function tip(id,v,tk){
@@ -1251,7 +1251,7 @@ function openPlanet(p,tid){
     else for(const g of prodG){const c=facCost(p,g);h+=`<div class="li"><span class="gi">${gsvg(g)}</span><span>${esc(L('fac'))}: ${esc(gname(g))} ${p.fac[g]?'×'+p.fac[g]:''}<br><small>+${fmt(FAC_R*GOODS[g].b*.6*60)} Cr${esc(L('perMin'))}</small></span><button class="btn" data-f="${g}" ${G.cash<c?'disabled':''}>${fmt(c)} Cr</button></div>`}}
   if(p.yard){const c=trainCost();h+=`<h3>${esc(L('yard'))}</h3><div class="li"><span>${esc(L('buyTrain'))}<br><small>${esc(L('buyTrainD'))}</small></span><button class="btn" id="bt" ${G.cash<c?'disabled':''}>${fmt(c)} Cr</button></div>`}
   h+=railList(p)+`<button class="btn ghost" id="cx" style="width:100%;margin-top:14px">${esc(L('close'))}</button>`;
-  const card=modal(h,'wide keep');const re=()=>openPlanet(p,t&&t.id);
+  const card=modal(h,'wide keep w-port');const re=()=>openPlanet(p,t&&t.id);
   if(!p.gold){tip('port');if(p.yard)tip('yard');if(facOn()&&prodG.length)tip('factory')}
   const det=card.querySelector('details.more');if(det)det.ontoggle=()=>{G.flags.moreOpen=det.open};
   on(card,'[data-sel]',(e,b)=>openPlanet(p,+b.dataset.sel));
@@ -1278,7 +1278,7 @@ function openGate(p){
     const st=!os.unlocked?L('laneLocked'):laneOpen(k,o)?F('laneOpen',{n:laneTime(k,o)}):F('laneNeed',{s:!s.gate?sname(k):sname(o)});
     return `<div class="li"><span>${esc(os.unlocked?sname(o):L('unknownSys'))}<br><small style="color:${laneOpen(k,o)?'var(--lime)':'var(--dim)'}">${esc(st)}</small></span></div>`}).join('');
   h+=railList(p)+`<button class="btn ghost" id="cx" style="width:100%;margin-top:14px">${esc(L('close'))}</button>`;
-  const card=modal(h,'keep');tip('gate');
+  const card=modal(h,'keep w-gate');tip('gate');
   on(card,'#gb',()=>{const c2=gateCost();if(G.cash<c2)return;G.cash-=c2;s.gate=true;rebuildAdj();boom(p.x,p.y,'#7ab8ff',40,k);sfx.jump();toast(F('gateBuilt',{s:sname(k)}),'good');openGate(p)});
   on(card,'[data-r]',(e,b)=>{removeRail(G.rails[+b.dataset.r]);openGate(p)});on(card,'#cx',closeModal);escClose();
 }
@@ -1306,7 +1306,7 @@ function openTrain(t){
   h+=`<button class="btn" id="ws" style="width:100%;margin-top:10px">${esc(L('workshop'))}</button>`;
   if(!t.gold&&G.trains.filter(x=>!x.gold).length>1)h+=`<button class="btn ghost" id="sx" style="width:100%;margin-top:10px">${esc(L('sellTrain'))} (+1 200 Cr)</button>`;
   h+=`<button class="btn ghost" id="cx" style="width:100%;margin-top:10px">${esc(L('close'))}</button>`;
-  const card=modal(h);tip('train');
+  const card=modal(h,'w-train');tip('train');
   on(card,'#fx',()=>openReactor(t));on(card,'#ro',()=>openRoute(t));on(card,'#st',()=>openSend(t));
   on(card,'#sr',()=>{t.route=[];t.dest=null;openTrain(t)});on(card,'#th',()=>openPlanet(p,t.id));
   on(card,'#sx',()=>{sellTrain(t);closeModal()});on(card,'#ws',()=>openWorkshop(t));on(card,'#cx',closeModal);escClose();
@@ -1347,7 +1347,7 @@ function openCompany(){
   h+=`<h3>${esc(L('trainsH'))}</h3>`+G.trains.map(t=>`<div class="li"><span style="color:${t.col};font-weight:700">${esc(t.name)} ${t.fault!==null?'⚡':''}<br><small>${esc(t.state==='jump'?'':sname(sysOfT(t))+' · ')}${esc(statusTxt(t))}</small></span><button class="btn" data-t="${t.id}">›</button></div>`).join('');
   if(G.boosts<3)h+=`<h3>${esc(L('boostT'))}</h3><div class="li"><span>${esc(L('boostD'))}<br><small>${Math.round(G.range)} → ${Math.round(G.range*1.12)}</small></span><button class="btn" id="bo" ${G.cash<c?'disabled':''}>${fmt(c)} Cr</button></div>`;
   h+=`<button class="btn ghost" id="cx" style="width:100%;margin-top:14px">${esc(L('close'))}</button>`;
-  const card=modal(h,'keep');tip('company');
+  const card=modal(h,'keep w-company');tip('company');
   on(card,'[data-t]',(e,b)=>{const t=G.trains.find(t=>t.id==b.dataset.t);if(t.state!=='jump'&&sysOfT(t)!==G.cur||G.view==='gal')goSys(sysOfT(t));openTrain(t)});
   on(card,'[data-go]',(e,b)=>{closeModal();goSys(+b.dataset.go)});
   on(card,'#bo',()=>{if(G.cash<c)return;G.cash-=c;G.boosts++;G.range*=1.12;sfx.ok();openCompany()});on(card,'#cx',closeModal);escClose();
@@ -1597,7 +1597,7 @@ function openWorkshop(t){
   for(const u of UPG){const l=u.lv(t),mx=l>=u.max,c=u.cost(l);
     h+=`<div class="li"><span>${esc(L('up_'+u.k))}<br><small>${Array.from({length:u.max},(_,i)=>i<l?'●':'○').join(' ')}</small></span><button class="btn" data-up="${u.k}" ${mx||!yard||G.cash<c?'disabled':''}>${mx?esc(L('done')):fmt(c)+' Cr'}</button></div>`}
   h+=`<button class="btn ghost" id="bk" style="width:100%;margin-top:12px">${esc(L('back'))}</button>`;
-  const card=modal(h,'wide keep');tip('workshop');
+  const card=modal(h,'wide keep w-workshop');tip('workshop');
   on(card,'#tsv',()=>{const v=card.querySelector('#tn').value.trim().slice(0,16);if(v){t.name=v;G.chipsKey='';sfx.ok()}openWorkshop(t)});
   card.querySelector('#tn').onkeydown=e=>{if(e.key==='Enter')card.querySelector('#tsv').click();e.stopPropagation()};
   on(card,'[data-c]',(e,b)=>{t.col=b.dataset.c;G.chipsKey='';openWorkshop(t)});
