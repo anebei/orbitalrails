@@ -104,6 +104,7 @@ body.held #toasts{bottom:170px}
 </header>
 <div id="coach" hidden><span></span><button aria-label="Close">×</button></div>
 <div id="pick" hidden></div>
+<div id="white"></div>
 <div id="hold" hidden><span id="holdT"></span><button class="btn pri" id="bGo"></button></div>
 <footer id="bar" hidden>
   <div class="cash"><b id="mCash"></b><small id="mFlow"></small></div>
@@ -118,8 +119,8 @@ body.held #toasts{bottom:170px}
 
 <style>
 #modal{position:fixed;inset:0;display:grid;place-items:center;padding:12px;background:rgba(2,3,10,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:10;overflow:auto}
-.card{width:min(470px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:20px;border-radius:20px;background:var(--panel);border:1px solid var(--edge);box-shadow:0 0 40px rgba(34,211,255,.18),inset 0 0 30px rgba(255,79,216,.05);animation:cin .2s}
-.card.wide{width:min(560px,100%)}
+.card{width:min(600px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:20px;border-radius:20px;background:var(--panel);border:1px solid var(--edge);box-shadow:0 0 40px rgba(34,211,255,.18),inset 0 0 30px rgba(255,79,216,.05);animation:cin .2s}
+.card.wide{width:min(760px,100%)}
 .card.still{animation:none}
 @keyframes cin{from{opacity:0;transform:scale(.97)}}
 .card h2{margin:0 0 6px;font-size:25px;line-height:1.1;font-weight:800;text-wrap:balance}
@@ -219,6 +220,21 @@ body.held #toasts{bottom:170px}
 .stnav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(780px,100%);margin:0 auto}
 #stDots{display:flex;gap:7px}#stDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}#stDots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
 #stNext{min-width:150px}
+.cwid{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:360/100;margin:6px auto 10px;border-radius:12px;background:radial-gradient(ellipse at center,rgba(40,30,90,.55),rgba(5,6,20,.7));border:1px solid rgba(255,255,255,.08)}
+.frag{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:rgba(255,211,77,.07);border:1px solid rgba(255,211,77,.4)}
+.frag b{font-family:Orbitron,sans-serif;font-size:34px;color:var(--gold);text-shadow:0 0 14px rgba(255,211,77,.7);min-width:34px;text-align:center}
+.frag small{display:block;color:var(--dim);margin-top:2px}.fragrow{font-family:Orbitron,sans-serif;letter-spacing:.25em;color:var(--gold)}
+#white{position:fixed;inset:0;z-index:9;background:radial-gradient(ellipse at center,#fff 0%,#f3f5fc 55%,#e2e7f6 100%);opacity:0;pointer-events:none;transition:opacity 2.6s ease}
+#white.on{opacity:1;pointer-events:auto}
+#story.light{background:transparent;color:#1a1d33}#story.light #stTxt{text-shadow:none;color:#1a1d33}#story.light #stCap{color:#a8770a}
+#story.light #stDots i{background:rgba(20,25,60,.18)}#story.light #stDots i.on{background:#c9930f;box-shadow:none}
+#story.light .btn{color:#1a1d33;background:rgba(20,30,80,.06);border-color:rgba(20,30,80,.25)}#story.light .btn.pri{background:linear-gradient(135deg,#7fe1ff,#ff9be9);border-color:transparent}#story.light .btn.ghost{color:#5c6080}
+#modal.light{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.card.light{background:#fff;color:#1b1e36;border-color:rgba(201,147,15,.45);box-shadow:0 14px 60px rgba(120,100,40,.22)}
+.card.light h2{color:#a8770a!important}.card.light .sub,.card.light .li small{color:#5c6080}
+.card.light .msg{background:#fffaf0;border-color:#e8cd85;color:#22253d}
+.card.light .btn{color:#1b1e36;background:#f1f3fa;border-color:#cdd3e8}.card.light .btn.pri{background:linear-gradient(135deg,#7fe1ff,#ff9be9);border-color:transparent}
+.card.light .li{border-bottom-color:rgba(20,30,80,.08)}.card.light .li b{color:#1b1e36}
 body.storying #hud,body.storying #bar,body.storying #coach,body.storying #hold,body.storying #toasts{visibility:hidden}
 .ib.alert{position:relative;border-color:var(--red)}.ib.alert::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:pulse 1s infinite}
 #bGal{font-size:20px;color:var(--gold)}
@@ -276,7 +292,7 @@ gEarn:'Vydělej {n} Cr v této soustavě',gGates:'Postav {n} skokové brány (ce
 sysDoneTag:'Soustava splněna',galaxy:'Galaxie',systems:'Soustavy',here:'Tady',total:'Celkem',perMin:'/min',company:'Společnost',dockBtn:'Zadokovat soupravu',
 pause:'Pauza',resume:'Pokračovat',menu:'Hlavní menu',
 tooFar:'Moc daleko – mezi těmito planetami se plazmová dráha nikdy neudrží.',railExists:'Tady už plazmová dráha vede.',noMoney:'Na to nemáš dost kreditů.',railBuilt:'Plazmová dráha zažehnuta (−{n} Cr)',
-unreach:'{c}: cíl není napojený.',pickSend:'Klepni na planetu, kam má jet.',pickRoute:'Klepej na planety v pořadí zastávek. Klepnutím znovu na první zastávku nebo tlačítkem Uložit trasu dokončíš.',pickTime:'Čas stojí, dokud nevybereš.',pickList:'Seznam',pickUndo:'Zpět',pickCancel:'Zrušit',pickGate:'Na bráně souprava nezastavuje – vyber planetu.',pickNC:'Sem zatím nevede žádná dráha.',sentTo:'{c} jede na {p}.',routeSet:'{c} má novou obchodní trasu.',pickNone:'Zatím žádné zastávky.',pickOther:'Do jiné soustavy: otevři galaxii (✦), klepni na soustavu a pak na planetu.',pickGal:'Klepni na soustavu, kam má jet.',pickMap:'Vybrat na mapě',ghostTxt:'Převodní uzly na planetě {p} zatím spí. Probudí se asi za {n}.',ghostSoon:'Převodní uzly na planetě {p} se právě probouzejí.',sleeps:'spí · {n}',wake:'Na planetě {p} se probudily převodní uzly!',faultT:'{c} ({s}): přehřátý reaktor! Souprava stojí.',blackout:'{c}: reaktor vypadl a část nákladu shořela.',fixed:'Reaktor stabilizován.',
+unreach:'{c}: cíl není napojený.',fragT:'Úlomek aafébského kódu {n}/6',fragP:'Schovej si ho – na konci cesty se bude hodit.',frags:'Úlomky aafébského kódu',fragDrone:'Fragment hesla {n}/6',endGame:'Ukončit hru',playOn:'Hrát dál',statsT:'Tvoje cesta galaxií',stTime:'Čas ve hře',stEarned:'Vyděláno celkem',stWorth:'Jmění',stTrains:'Soupravy',stRails:'Plazmové dráhy',stGates:'Skokové brány',stFac:'Továrny',stTrades:'Prodeje v přístavech',stUnits:'Prodané zboží',stCt:'Splněné zakázky',stFix:'Opravené reaktory',stJumps:'Skoky hyperprostorem',stBases:'Dobyté pirátské základny',stBounty:'Sestřelení lupiči',units:'ks',statsP:'Galaxie je propojená. Děkuju, že jsi hrál.',pickSend:'Klepni na planetu, kam má jet.',pickRoute:'Klepej na planety v pořadí zastávek. Klepnutím znovu na první zastávku nebo tlačítkem Uložit trasu dokončíš.',pickTime:'Čas stojí, dokud nevybereš.',pickList:'Seznam',pickUndo:'Zpět',pickCancel:'Zrušit',pickGate:'Na bráně souprava nezastavuje – vyber planetu.',pickNC:'Sem zatím nevede žádná dráha.',sentTo:'{c} jede na {p}.',routeSet:'{c} má novou obchodní trasu.',pickNone:'Zatím žádné zastávky.',pickOther:'Do jiné soustavy: otevři galaxii (✦), klepni na soustavu a pak na planetu.',pickGal:'Klepni na soustavu, kam má jet.',pickMap:'Vybrat na mapě',ghostTxt:'Převodní uzly na planetě {p} zatím spí. Probudí se asi za {n}.',ghostSoon:'Převodní uzly na planetě {p} se právě probouzejí.',sleeps:'spí · {n}',wake:'Na planetě {p} se probudily převodní uzly!',faultT:'{c} ({s}): přehřátý reaktor! Souprava stojí.',blackout:'{c}: reaktor vypadl a část nákladu shořela.',fixed:'Reaktor stabilizován.',
 cNew:'Nová zakázka: {p} ({s}) chce {q}× {g}.',cDone:'Zakázka splněna! +{n} Cr',cFail:'Zakázka pro {p} propadla.',raided:'{c}: piráti ukradli půlku nákladu!',bounty:'Lupič sestřelen! Odměna +{n} Cr',loot:'Kořist z Tortugy: +{n} Cr',newTrain:'Souprava {c} vyjela z loděnice.',
 lossAlert:'⚠ Soustava {s} prodělává {n} Cr/min! Klepni sem a podívej se tam.',debt:'⚠ Jsi v minusu! Prodej náklad nebo nepotřebné soupravy.',
 yard:'Loděnice',makes:'Vyrábí',needs:'Potřebuje',stock:'sklad',goodH:'Zboží',buyH:'Koupíš za',sellH:'Prodáš za',cargoH:'Náklad',noTrainHere:'V přístavu teď nemáš žádnou soupravu. Ceny můžeš porovnávat i tak.',moreGoods:'Další zboží (dovoz)',
@@ -308,13 +324,13 @@ i5:'Scylla Drift: pirátské doupě. Tortuga ruší plazmové dráhy a posílá 
 i6:'Jádro Elysia: srdce galaxie kolem černé díry. Aafébské relikvie tu mají cenu zlata. Poslední cíl je tady.',
 workshop:'Dílna – vzhled a vylepšení',nameL:'Jméno soupravy',rename:'Přejmenovat',paintL:'Barva',onlyYard:'Vylepšení se montují jen v loděnici. Jméno a barvu můžeš změnit kdekoli.',up_wag:'Nákladní vagon navíc (+20 míst)',up_eng:'Plazmový motor (+20 % rychlosti za stupeň)',up_tur:'Obranná věž (sestřelí lupiče)',up_shd:'Štít nákladu (lupiči ukradnou jen pětinu)',up_cool:'Chladič reaktoru (reaktor se přehřívá mnohem méně)',capL:'Kapacita',spdL:'Rychlost',turL:'Obranná věž',shdL:'Štít nákladu',coolL:'Chladič reaktoru',hangarSub:'Magnetická nákladní souprava · OR-01',hangarP:'Tvoje první souprava. Stará, ale spolehlivá – a pojmenovaná po asteroidu stejného jména, který byl objeven 27. března 2000. Visí nad plazmovou dráhou na magnetickém polštáři, veze dva vagony nákladu a v dílně se dá přestavět podle tvého gusta.',board:'Nastoupit',retreat:'Ustoupit',raidCost:'Výsadek stojí {n} Cr. Když selže, Tortuga se na 90 s opevní a pošle za tebou lupiče.',raidCool:'Tortuga se opevňuje, další útok bude možný za {n} s.',raidFail:'Útok na Tortugu selhal! Piráti se opevňují.',
 baseAppear:'Pirátská základna Tortuga! Ruší plazmové dráhy kolem sebe a posílá lupiče na tvoje soupravy. Klepni na ni a zaútoč.',baseT:'Útok na Tortugu',baseP:'1. Prolom obranu: sestřel 18 dronů, než zničí tvůj člun.\n2. Přistaň u přechodové komory – máš jen 3 pokusy.\n3. Do 45 sekund prolom kód komory. Každý špatný pokus stojí 8 sekund.',attack:'Zaútočit',notNow:'Teď ne',baseDown:'Tortuga padla!',codeT:'Přechodová komora',codeP:'Pirátský zámek. V logu kapitána je stopa:',
-signal:'Zachycen podivný zlatý signál… klepni na něj.',secretT:'Stará stanice',secretP:'Signál pořád opakuje jedno datum. Zní to jako kód:',secretOk:'Stará stanice se připojila! Vykoupí cokoli za skvělou cenu. Bonus: zlatá souprava.',secretBack:'Stará stanice se k tobě vrací.',
+signal:'Zachycen podivný zlatý signál… klepni na něj.',secretT:'Stará stanice',secretP:'Signál vysílá šestimístný kód. Zachyť ho a zadej:',secretOk:'Stará stanice se připojila! Vykoupí cokoli za skvělou cenu. Bonus: zlatá souprava.',secretBack:'Stará stanice se k tobě vrací.',
 storm:'Sluneční bouře! Část plazmových drah je na chvíli mimo provoz.',
-vaultT:'Aafébská schránka',vaultP:'V srdci galaxie čeká Aafébská schránka. Otevře ji jen jedno datum.',msgT:'Zpráva pro kapitána',freeplay:'Galaxie je tvoje. Hra pokračuje – obchoduj dál, jak dlouho chceš.',toGame:'Zpátky do hry',time:'Čas',
-cBoot:['Každý kapitán má ten jeden kód, který zná nejlépe ze všech. Tohle je ten tvůj.','Formát DD MM RR. Únor 1999.','Začíná na 20 02 …'],
-cPirate:['Piráti si za heslo dali narozeniny nejlepšího strojvedoucího v galaxii.','Formát DD MM RR. Březen 2000.','Začíná na 27 03 …'],
-cSecret:['Signál vysílá datum našeho prvního rande.','Formát DD MM RR. Léto 2015.','Začíná na 06 07 …'],
-cVault:['Schránku otevře den, kdy jsme si řekli ano.','Formát DD MM RR. Srpen 2022.','Začíná na 13 08 …'],
+vaultT:'Aafébská schránka',vaultP:'V srdci galaxie čeká Aafébská schránka. Otevře ji šestimístný kód složený z úlomků, které jsi cestou sbíral.',msgT:'Zpráva pro kapitána',freeplay:'Galaxie je tvoje. Hra pokračuje – obchoduj dál, jak dlouho chceš.',toGame:'Zpátky do hry',time:'Čas',
+cBoot:['Kód je zapsaný ve hvězdách nad políčky. Každé souhvězdí je jedna číslice.','Hvězdy jsou teď spojené čarami – podívej se znovu.','První dvě souhvězdí jsou 2 a 0.'],
+cPirate:['Heslo komory jsi zachytil z trosek dronů – každý třetí sestřelený dron prozradil jednu číslici.','Zachycené fragmenty: 2 7 0 3 0 0'],
+cSecret:['Signál vysílá šest skupin záblesků. Každá skupina je jedna číslice – spočítej záblesky.','Jedno dlouhé svícení bez přerušení znamená nulu.','Začíná to 0 6 …'],
+cVault:['Každá splněná soustava ti dala jeden úlomek aafébského kódu – v pořadí, v jakém jsi soustavy splnil.','Tvoje úlomky: {f}'],
 g0:'Led',g1:'Ruda',g2:'Potraviny',g3:'Palivo',g4:'Slitiny',g5:'Kometový rum',g6:'Krystaly',g7:'Kvantová jádra',g8:'Mlhovinový plyn',g9:'Aafébské relikvie',
 story:'Příběh',
 storyIn:[['Daleko za okrajem známých map','Sedm hvězdných soustav. Kdysi je spojovaly plazmové dráhy.','gal'],['Věk stavitelů','Staří Aafébové postavili na planetách Plazmové ionizační převodní uzly – majáky, mezi kterými byly nataženy magnetické dráhy z plazmatu. Tyto dráhy ale nefungovaly pořád – když jsou dvě vesmírná tělesa dost blízko, dráha se rozsvítí a soupravy po ní mohou klouzat mezi světy.','gal'],['Velká erupce','Před třemi sty lety vybuchl pulsar Kronos. Vlna záření spálila převodní uzly i skokové brány. Síť zhasla, obchod se rozpadl a do některých soustav se nastěhovali piráti, kteří využili této katastrofy.','gal'],['Calypso, dnes','Naštěstí jsou v galaxii šikovní kapitáni jako ty. Patří ti jedna stará magnetická souprava Anicia, máš i pár kreditů, ale hlavně ses narodil v soustavě na okraji galaxie, kde sice není takový blahobyt, ale je tam výrazně bezpečněji. Navíc jsi právě objevil, že se převodní uzly na tvé domovské planetě daří nahodit.','sys'],['Tvůj úkol','Zažehni domovské uzly a začni obchodovat. Kupuj levně, prodávej draze. Otevři skokové brány a znovu propoj všech sedm soustav.','sys'],['Legenda','V samotném srdci galaxie, v bohatém Jádru Elysia, prý čeká Aafébská schránka – nedobytný trezor s pokladem. Otevře se jen tomu, kdo si ji zaslouží. Budeš to ty?','gal'],['','Kapitáne, galaxie čeká.','gal']],
@@ -338,7 +354,7 @@ gEarn:'Earn {n} Cr in this system',gGates:'Build {n} jump gates (in total)',gFac
 sysDoneTag:'System complete',galaxy:'Galaxy',systems:'Systems',here:'Here',total:'Total',perMin:'/min',company:'Company',dockBtn:'Dock a train',
 pause:'Paused',resume:'Resume',menu:'Main menu',
 tooFar:'Too far – a plasma rail can never hold between these planets.',railExists:'There is already a plasma rail here.',noMoney:'Not enough credits for that.',railBuilt:'Plasma rail ignited (−{n} Cr)',
-unreach:'{c}: destination is not connected.',pickSend:'Tap the planet it should go to.',pickRoute:'Tap planets in the order of the stops. Tap the first stop again or press Save route to finish.',pickTime:'Time is stopped while you choose.',pickList:'List',pickUndo:'Undo',pickCancel:'Cancel',pickGate:'Trains don\'t stop at gates – pick a planet.',pickNC:'No rail leads there yet.',sentTo:'{c} is heading to {p}.',routeSet:'{c} has a new trade route.',pickNone:'No stops yet.',pickOther:'Another system: open the galaxy (✦), tap the system, then the planet.',pickGal:'Tap the system it should go to.',pickMap:'Pick on the map',ghostTxt:'The conduit nodes on {p} are still asleep. They wake in about {n}.',ghostSoon:'The conduit nodes on {p} are waking up right now.',sleeps:'asleep · {n}',wake:'The conduit nodes on {p} have woken up!',faultT:'{c} ({s}): reactor overheating! The train has stopped.',blackout:'{c}: reactor failed and some cargo burned.',fixed:'Reactor stabilised.',
+unreach:'{c}: destination is not connected.',fragT:'Aaphebian code fragment {n}/6',fragP:'Keep it safe – you will need it at the end of the journey.',frags:'Aaphebian code fragments',fragDrone:'Code fragment {n}/6',endGame:'End the game',playOn:'Keep playing',statsT:'Your journey through the galaxy',stTime:'Time played',stEarned:'Total earned',stWorth:'Net worth',stTrains:'Trains',stRails:'Plasma rails',stGates:'Jump gates',stFac:'Factories',stTrades:'Sales in ports',stUnits:'Goods sold',stCt:'Contracts completed',stFix:'Reactors repaired',stJumps:'Hyperspace jumps',stBases:'Pirate bases taken',stBounty:'Raiders shot down',units:'u',statsP:'The galaxy is connected again. Thank you for playing.',pickSend:'Tap the planet it should go to.',pickRoute:'Tap planets in the order of the stops. Tap the first stop again or press Save route to finish.',pickTime:'Time is stopped while you choose.',pickList:'List',pickUndo:'Undo',pickCancel:'Cancel',pickGate:'Trains don\'t stop at gates – pick a planet.',pickNC:'No rail leads there yet.',sentTo:'{c} is heading to {p}.',routeSet:'{c} has a new trade route.',pickNone:'No stops yet.',pickOther:'Another system: open the galaxy (✦), tap the system, then the planet.',pickGal:'Tap the system it should go to.',pickMap:'Pick on the map',ghostTxt:'The conduit nodes on {p} are still asleep. They wake in about {n}.',ghostSoon:'The conduit nodes on {p} are waking up right now.',sleeps:'asleep · {n}',wake:'The conduit nodes on {p} have woken up!',faultT:'{c} ({s}): reactor overheating! The train has stopped.',blackout:'{c}: reactor failed and some cargo burned.',fixed:'Reactor stabilised.',
 cNew:'New contract: {p} ({s}) wants {q}× {g}.',cDone:'Contract fulfilled! +{n} Cr',cFail:'The contract for {p} expired.',raided:'{c}: pirates stole half the cargo!',bounty:'Raider shot down! Bounty +{n} Cr',loot:'Loot from Tortuga: +{n} Cr',newTrain:'Train {c} has left the shipyard.',
 lossAlert:'⚠ {s} is losing {n} Cr/min! Tap here to go there.',debt:'⚠ You are in the red! Sell cargo or trains you don\'t need.',
 yard:'Shipyard',makes:'Makes',needs:'Needs',stock:'stock',goodH:'Goods',buyH:'Buy for',sellH:'Sell for',cargoH:'Cargo',noTrainHere:'None of your trains is in port right now. You can still compare prices.',moreGoods:'More goods (imports)',
@@ -370,13 +386,13 @@ i5:'Scylla Drift: a pirate den. Tortuga jams plasma rails and sends raiders. Def
 i6:'Elysium Core: the heart of the galaxy around a black hole. Aaphebian relics are worth their weight in gold here. The final goal is here.',
 workshop:'Workshop – looks and upgrades',nameL:'Train name',rename:'Rename',paintL:'Colour',onlyYard:'Upgrades are fitted only at a shipyard. You can change the name and colour anywhere.',up_wag:'Extra cargo wagon (+20 space)',up_eng:'Plasma engine (+20% speed per level)',up_tur:'Defence turret (shoots raiders)',up_shd:'Cargo shield (raiders steal only a fifth)',up_cool:'Reactor cooler (the reactor overheats far less)',capL:'Capacity',spdL:'Speed',turL:'Defence turret',shdL:'Cargo shield',coolL:'Reactor cooler',hangarSub:'Magnetic freight train · OR-01',hangarP:'Your first train. Old but reliable – and named after the asteroid of the same name, discovered on 27 March 2000. She floats above the plasma rail on a magnetic cushion, carries two wagons of cargo and can be rebuilt to your taste in the workshop.',board:'Climb aboard',retreat:'Retreat',raidCost:'The raid costs {n} Cr. If it fails, Tortuga fortifies for 90 s and sends raiders after you.',raidCool:'Tortuga is fortifying, the next attack is possible in {n} s.',raidFail:'The raid on Tortuga failed! The pirates are fortifying.',
 baseAppear:'Pirate base Tortuga! It jams nearby plasma rails and sends raiders after your trains. Tap it to attack.',baseT:'Raid Tortuga',baseP:'1. Break the defences: shoot down 18 drones before they destroy your shuttle.\n2. Dock at the airlock – you have only 3 attempts.\n3. Crack the airlock code within 45 seconds. Every wrong try costs 8 seconds.',attack:'Attack',notNow:'Not now',baseDown:'Tortuga has fallen!',codeT:'Airlock',codeP:'Pirate lock. The captain\'s log has a clue:',
-signal:'A strange golden signal… tap it.',secretT:'The Old Station',secretP:'The signal keeps repeating one date. It sounds like a code:',secretOk:'The Old Station has joined! It buys anything at a great price. Bonus: a golden train.',secretBack:'The Old Station returns to you.',
+signal:'A strange golden signal… tap it.',secretT:'The Old Station',secretP:'The signal is broadcasting a six-digit code. Catch it and enter it:',secretOk:'The Old Station has joined! It buys anything at a great price. Bonus: a golden train.',secretBack:'The Old Station returns to you.',
 storm:'Solar storm! Some plasma rails are out of service for a while.',
-vaultT:'The Aaphebian chest',vaultP:'The Aaphebian chest waits in the heart of the galaxy. Only one date opens it.',msgT:'A message for the captain',freeplay:'The galaxy is yours. The game goes on – keep trading as long as you like.',toGame:'Back to the game',time:'Time',
-cBoot:['Every captain has that one code they know better than any other. This one is yours.','Format DD MM YY. February 1999.','It starts with 20 02 …'],
-cPirate:['The pirates used the birthday of the best conductor in the galaxy.','Format DD MM YY. March 2000.','It starts with 27 03 …'],
-cSecret:['The signal repeats the date of our first date.','Format DD MM YY. Summer 2015.','It starts with 06 07 …'],
-cVault:['The chest opens on the day we both said yes.','Format DD MM YY. August 2022.','It starts with 13 08 …'],
+vaultT:'The Aaphebian chest',vaultP:'The Aaphebian chest waits in the heart of the galaxy. It opens with a six-digit code made of the fragments you collected along the way.',msgT:'A message for the captain',freeplay:'The galaxy is yours. The game goes on – keep trading as long as you like.',toGame:'Back to the game',time:'Time',
+cBoot:['The code is written in the stars above the boxes. Each constellation is one digit.','The stars are now joined with lines – take another look.','The first two constellations are 2 and 0.'],
+cPirate:['You picked up the airlock code from the drone wreckage – every third drone you shot down gave away one digit.','Fragments you picked up: 2 7 0 3 0 0'],
+cSecret:['The signal sends six groups of flashes. Each group is one digit – count the flashes.','One long glow without a break means zero.','It starts with 0 6 …'],
+cVault:['Every completed system gave you one fragment of the Aaphebian code – in the order you completed them.','Your fragments: {f}'],
 g0:'Ice',g1:'Ore',g2:'Food',g3:'Fuel',g4:'Alloys',g5:'Comet rum',g6:'Crystals',g7:'Quantum cores',g8:'Nebula gas',g9:'Aaphebian relics',
 story:'Story',
 storyIn:[['Far beyond the edge of the known charts','Seven star systems. Once, plasma rails bound them together.','gal'],['The age of the builders','The Ancient Aaphebes built Plasma Ionizing Conduit Nodes on the planets – beacons with magnetic rails of plasma stretched between them. But the rails didn\'t work all the time – only when two celestial bodies are close enough does a rail light up and let trains glide between worlds.','gal'],['The Great Flare','Three hundred years ago the Kronos pulsar erupted. The wave of radiation burned out the conduit nodes and the jump gates. The network went dark, trade fell apart and pirates who profited from the disaster moved into some of the systems.','gal'],['Calypso, today','Luckily, the galaxy still has skilled captains like you. You own one old magnetic train called Anicia and a few credits, but above all you were born in a system at the edge of the galaxy – not as wealthy, but far safer. And you have just discovered that the conduit nodes on your home planet can be brought back online.','sys'],['Your task','Ignite your home nodes and start trading. Buy for little, sell for more. Reopen the jump gates and reconnect all seven systems.','sys'],['The legend','In the very heart of the galaxy, in the rich Elysium Core, the Aaphebian chest is said to wait – an impregnable vault holding a treasure. It opens only for one who deserves it. Will that be you?','gal'],['','Captain, the galaxy is waiting.','gal']],
@@ -645,7 +661,7 @@ function newGame(o={}){
     pl:[],by:{},nid:1,rails:[],adj:{},trains:[],tid:0,cash:1500,range:BASE_RANGE,boosts:0,
     sys:SYS.map(()=>({unlocked:false,done:false,gate:false,earned:0,acc:0,flow:0,t0:0,clk:0,c0:0,visited:false,basesDown:0,basesSpawned:0,nextBase:Infinity,sigAt:Infinity,wildAt:Infinity,lastAlert:-1e9,alert:false,storm:{on:false,a:0,end:0,next:Infinity}})),
     added:{},cat:{},bases:[],raiders:[],signal:null,contracts:[],nextFault:Infinity,nextContract:Infinity,
-    parts:[],floats:[],dockQueue:[],flags:{},step:0,hl:[],hlTrain:false,drag:null,hover:null,sel:null,hudKey:'',chipsKey:'',fade:0,zoomOut:0,flowAll:0,q:[]};
+    parts:[],floats:[],dockQueue:[],flags:{},stats:{},step:0,hl:[],hlTrain:false,drag:null,hover:null,sel:null,hudKey:'',chipsKey:'',fade:0,zoomOut:0,flowAll:0,q:[]};
   if(o.demo){G.sys.forEach(s=>{s.unlocked=true;s.gate=true;s.clk=G.t});processQueue(true);rebuildAdj();positions()}
   else if(!o.skeleton){unlockSystem(0,true)}
 }
@@ -732,6 +748,7 @@ const gateCost=()=>4000+1500*G.sys.filter(s=>s.gate).length;
 const upCost={wag:900,eng:1400,tur:1800};
 const facOn=()=>G.sys[2].unlocked;
 const load=t=>t.cargo.reduce((a,x)=>a+x.q,0);
+function stat(k,n){if(G){G.stats=G.stats||{};G.stats[k]=(G.stats[k]||0)+n}}
 function led(k,v){const s=G.sys[k];s.acc+=v;s.earned+=v}
 const sysOfT=t=>G.by[t.at].sys;
 function worth(){
@@ -747,6 +764,7 @@ function buy(t,p,g,n){
 function sell(t,p,g,n){
   let k=0,sum=0;const x=t.cargo[g];
   while(k<n&&x.q>0){const pr=price(p,g,false);G.cash+=pr;sum+=pr;led(p.sys,pr-x.c);if(!p.gold)p.m[g].s+=1;x.q--;k++;contractTick(p,g)}
+  if(k){stat('units',k);stat('sales',1)}
   if(!x.q)x.c=0;
   if(sum){floatTxt(p,'+'+fmt(sum),'#ffd34d');if(p.sys===G.cur&&G.view==='sys')sfx.coin()}return k;
 }
@@ -764,7 +782,7 @@ function autoTrade(t,p){
 function contractBonus(p,g){const c=G.contracts.find(c=>c.p===p&&c.g===g);return c?Math.round(c.reward/c.q):0}
 function contractTick(p,g){
   const c=G.contracts.find(c=>c.p===p&&c.g===g);if(!c)return;c.d++;
-  if(c.d>=c.q){G.cash+=c.reward;led(p.sys,c.reward);G.contracts=G.contracts.filter(x=>x!==c);toast(F('cDone',{n:fmt(c.reward)}),'gold');sfx.win();floatTxt(p,'+'+fmt(c.reward),'#ffd34d')}
+  if(c.d>=c.q){stat('ct',1);G.cash+=c.reward;led(p.sys,c.reward);G.contracts=G.contracts.filter(x=>x!==c);toast(F('cDone',{n:fmt(c.reward)}),'gold');sfx.win();floatTxt(p,'+'+fmt(c.reward),'#ffd34d')}
 }
 function newContract(){
   const opts=[];const here=new Set(G.trains.map(sysOfT));
@@ -809,7 +827,7 @@ function depart(t){
   const a=G.by[t.at];let nx=null,bc=Infinity,bok=false;
   for(const v of G.adj[t.at]){const V=G.by[v],ok=linkOK(a,V),c=d[v]+(a.sys!==V.sys?laneTime(a.sys,V.sys)/6:ok?1:4);if(c<bc||(c===bc&&ok)){bc=c;nx=v;bok=ok}}
   if(nx!==null&&bok){const V=G.by[nx];t.to=nx;t.p=0;
-    if(a.sys!==V.sys){t.state='jump';t.jt=laneTime(a.sys,V.sys);boom(a.x,a.y,'#7ab8ff',18,a.sys);if(a.sys===G.cur&&G.view==='sys')sfx.jump()}else t.state='move'}
+    if(a.sys!==V.sys){stat('jumps',1);t.state='jump';t.jt=laneTime(a.sys,V.sys);boom(a.x,a.y,'#7ab8ff',18,a.sys);if(a.sys===G.cur&&G.view==='sys')sfx.jump()}else t.state='move'}
   else{t.state='wait';t.tick=.25}
 }
 function arrive(t){
@@ -865,7 +883,7 @@ function update(dt){
       let tg=null,bd=1e9;for(const t of G.trains){if(t.state!=='move'||sysOfT(t)!==r.sys||!load(t))continue;if(base&&Math.hypot(t.x-base.x,t.y-base.y)>300)continue;const d=Math.hypot(t.x-r.x,t.y-r.y);if(d<bd){bd=d;tg=t}}
       const goal=tg||base;if(goal){const dx=goal.x-r.x,dy=goal.y-r.y,d=Math.hypot(dx,dy)||1;r.vx+=(dx/d*95-r.vx)*Math.min(1,dt*3);r.vy+=(dy/d*95-r.vy)*Math.min(1,dt*3)}
       if(tg&&bd<14){
-        if(tg.tur){r.life=0;G.cash+=300;led(r.sys,300);toast(F('bounty',{n:300}),'good');tip('raid',{k:r.sys});sfx.ok();boom(r.x,r.y,'#ff9f1c',24,r.sys)}
+        if(tg.tur){stat('bounty',1);r.life=0;G.cash+=300;led(r.sys,300);toast(F('bounty',{n:300}),'good');tip('raid',{k:r.sys});sfx.ok();boom(r.x,r.y,'#ff9f1c',24,r.sys)}
         else{let lost=0;for(const x of tg.cargo){const n=Math.ceil(x.q*(tg.shd?.2:.5));lost+=n*x.c;x.q-=n}led(r.sys,-lost);r.state='flee';toast(F('raided',{c:tg.name}),'bad');tip('raid',{k:r.sys});sfx.bad()}}
     }else if(base){const dx=base.x-r.x,dy=base.y-r.y,d=Math.hypot(dx,dy)||1;r.vx=dx/d*110;r.vy=dy/d*110;if(d<12)r.life=0}else r.life=0;
     r.x+=r.vx*dt;r.y+=r.vy*dt;
@@ -1361,7 +1379,7 @@ function tipTick(dt){
 const M=$('modal');const modalOpen=()=>!M.hidden;
 function modal(html,cls=''){
   if(G&&G.mode==='play')G.paused=true;if(G){G.drag=null;G.tapTrain=null}
-  keyH=null;keyUpH=null;
+  keyH=null;keyUpH=null;M.classList.toggle('light',/\blight\b/.test(cls));
   const card=!M.hidden&&M.firstElementChild;
   if(card){
     const head=el=>{const h=el.querySelector('h2,.logo');return h?h.textContent:''},before=head(card),top=card.scrollTop,hgt=card.offsetHeight;
@@ -1376,10 +1394,31 @@ const on=(card,sel,fn)=>{card.querySelectorAll(sel).forEach(el=>el.onclick=e=>{s
 const escClose=()=>{keyH=e=>{if(e.key==='Escape')closeModal()}};
 const sysTag=k=>`<span class="pill" style="color:hsl(${SYS[k].hue} 90% 72%)">${esc(sname(k))}</span>`;
 
+/* --- code puzzles: the boot code is written in the stars, the Old Station signal flashes its digits --- */
+const SEG7={a:[[0,0],[1,0]],b:[[1,0],[1,1]],c:[[1,1],[1,2]],d:[[0,2],[1,2]],e:[[0,1],[0,2]],f:[[0,0],[0,1]],g:[[0,1],[1,1]]};
+const DIG7=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgedc','abc','abcdefg','abcdfg'];
+const WIDGET={
+  stars(c,t,lvl,code){c.clearRect(0,0,360,100);
+    for(let i=0;i<46;i++){const x=(i*73.31)%360,y=(i*41.77)%100,a=.12+.12*Math.sin(t*1.3+i);c.fillStyle=`rgba(200,210,255,${a})`;c.fillRect(x,y,1.3,1.3)}
+    const W=22,HH=30;
+    code.split('').forEach((ch,i)=>{const ox=29+i*56,oy=20,segs=DIG7[+ch].split(''),pts=new Map();
+      for(const sg of segs){const [[x1,y1],[x2,y2]]=SEG7[sg];for(const [x,y] of [[x1,y1],[x2,y2],[(x1+x2)/2,(y1+y2)/2]])pts.set(x+','+y,[ox+x*W,oy+y*HH])}
+      if(lvl>=2){c.strokeStyle='rgba(150,195,255,.5)';c.lineWidth=1.3;for(const sg of segs){const [[x1,y1],[x2,y2]]=SEG7[sg];c.beginPath();c.moveTo(ox+x1*W,oy+y1*HH);c.lineTo(ox+x2*W,oy+y2*HH);c.stroke()}}
+      let j=0;for(const [,[x,y]] of pts){j++;const tw=.65+.35*Math.sin(t*2.2+i*1.7+j*2.3),jx=lvl>=2?0:Math.sin(i*7+j*3)*1.5,jy=lvl>=2?0:Math.cos(i*5+j*7)*1.5;
+        c.fillStyle=`rgba(255,250,228,${tw})`;c.shadowColor='#bfe3ff';c.shadowBlur=7;c.beginPath();c.arc(x+jx,y+jy,1.7+.6*tw,0,7);c.fill()}c.shadowBlur=0})},
+  pulse(c,t,lvl,code){c.clearRect(0,0,360,100);const ev=[],grp=[];let T=.6;
+    code.split('').forEach((ch,i)=>{const d=+ch,g0=T;if(d===0){ev.push([T,T+1.4]);T+=1.4}else for(let k=0;k<d;k++){ev.push([T,T+.22]);T+=.22+(k<d-1?.28:0)}grp.push([g0,T]);T+=1.1});T+=1.4;
+    const tt=t%T;let on=false;for(const [a,b] of ev)if(tt>=a&&tt<b)on=true;const cur=grp.findIndex(([a,b])=>tt>=a-.15&&tt<b+.6);
+    const x=180,y=40;for(let i=0;i<46;i++){c.fillStyle='rgba(200,210,255,.15)';c.fillRect((i*73.31)%360,(i*41.77)%100,1.2,1.2)}
+    const g=c.createRadialGradient(x,y,0,x,y,on?34:18);g.addColorStop(0,on?'rgba(255,240,180,1)':'rgba(255,211,77,.35)');g.addColorStop(.35,on?'rgba(255,211,77,.9)':'rgba(255,211,77,.15)');g.addColorStop(1,'rgba(255,211,77,0)');
+    c.fillStyle=g;c.beginPath();c.arc(x,y,on?34:18,0,7);c.fill();c.fillStyle=on?'#fff6d0':'#6b5a22';c.beginPath();c.arc(x,y,7,0,7);c.fill();
+    for(let i=0;i<6;i++){const sx=180+(i-2.5)*34;c.strokeStyle=i===cur?'#ffd34d':'rgba(255,255,255,.18)';c.lineWidth=i===cur?2:1;c.beginPath();c.roundRect(sx-12,78,24,10,4);c.stroke();if(i===cur){c.fillStyle='rgba(255,211,77,.35)';c.fill()}}}
+};
+function fragStr(){return CODES.vault.split('').map((d,k)=>G&&G.sys[k]&&G.sys[k].done?d:'_').join(' ')}
 function openCode(key,done,opt={}){
-  let v='',shown=1,tleft=opt.timer||0,tid=0;const clues=L(CLUE[key]);
+  let v='',shown=1,tleft=opt.timer||0,tid=0;const clues=L(CLUE[key]).map(c=>c.replace('{f}',fragStr()));
   const card=modal(`${opt.logo?`<div class="logo">Orbital Rails</div><p class="tag">${esc(L('sub'))}</p>`:''}
-    <h2>${esc(opt.title)}</h2><p class="sub">${esc(opt.text)}</p><div id="cl"></div>${opt.timer?'<div class="timer" id="tm"></div>':''}<div class="boxes" id="bx"></div><div class="cmsg" id="cm"></div>
+    <h2>${esc(opt.title)}</h2><p class="sub">${esc(opt.text)}</p>${opt.widget?'<canvas class="cwid" id="cw"></canvas>':''}<div id="cl"></div>${opt.timer?'<div class="timer" id="tm"></div>':''}<div class="boxes" id="bx"></div><div class="cmsg" id="cm"></div>
     <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-d="${n}">${n}</button>`).join('')}<button data-d="x" aria-label="delete">⌫</button><button data-d="0">0</button><button data-d="h" aria-label="hint" style="color:var(--gold)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></button></div>
     <div class="row">${opt.cancel?`<button class="btn ghost" id="cc">${esc(L('back'))}</button>`:''}<button class="btn gold" id="ch">${esc(L('hint'))}</button></div>`);
   const draw=()=>{card.querySelector('#bx').innerHTML=Array.from({length:6},(_,i)=>`<span class="${i<v.length?'f':''}">${v[i]||''}</span>`).join('');
@@ -1395,6 +1434,8 @@ function openCode(key,done,opt={}){
   card.querySelector('.pad').onclick=e=>{const b=e.target.closest('button');if(b)press(b.dataset.d)};
   on(card,'#ch',hint);on(card,'#cc',()=>{clearInterval(tid);closeModal();done(false)});
   keyH=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('x');else if(e.key==='Escape'&&opt.cancel){clearInterval(tid);closeModal();done(false)}};
+  if(opt.widget){const cw=card.querySelector('#cw'),dpr=Math.min(2,devicePixelRatio||1);cw.width=360*dpr;cw.height=100*dpr;const cx=cw.getContext('2d');cx.scale(dpr,dpr);const t0=performance.now();
+    const loop=now=>{if(!cw.isConnected)return;WIDGET[opt.widget](cx,(now-t0)/1000,shown,CODES[key]);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   if(opt.timer){const tm=card.querySelector('#tm'),tick=()=>{if(!tm.isConnected){clearInterval(tid);return}tleft-=.1;tm.textContent=(save.lang==='cs'?'Zbývá ':'Time left ')+Math.max(0,Math.ceil(tleft))+' s';tm.classList.toggle('low',tleft<12);if(tleft<=0){clearInterval(tid);closeModal();done(false)}};tick();tid=setInterval(tick,100)}
   draw();
 }
@@ -1435,7 +1476,7 @@ function openMenu(){
 function begin(){openStory('storyIn',()=>openHangar(()=>{if(!save.seenHow)openHow(startNew);else startNew()}))}
 function demoView(v){if(!G||!G.demo)return;if(v==='sys'){G.view='sys';G.cur=0;worldR=sysR(0);Z=1;PX=PY=0;fit();G.rings=null}else G.view='gal';G.fade=.8}
 function openStory(key,done){
-  const lines=L(key);let i=0;M.hidden=true;M.innerHTML='';keyH=null;const el=$('story');el.hidden=false;document.body.classList.add('storying');if(G&&G.mode==='play')G.paused=true;
+  const lines=L(key);let i=0;M.hidden=true;M.innerHTML='';keyH=null;const el=$('story');el.hidden=false;el.classList.toggle('light',key==='storyOut');document.body.classList.add('storying');if(G&&G.mode==='play')G.paused=true;
   const show=()=>{const [cap,txt,view]=lines[i];if(view)demoView(view);
     $('stCap').textContent=cap;$('stTxt').textContent=txt;$('stTxt').classList.toggle('long',txt.length>190);const lg=$('stLogo');lg.hidden=!(key==='storyIn'&&i===lines.length-1);
     for(const e of [$('stCap'),$('stTxt'),lg]){e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}
@@ -1610,6 +1651,7 @@ function openCompany(){
   let h=`<h2>${esc(L('company'))}</h2><div class="big" style="font-size:28px;${G.cash<0?'color:#ff6b80':''}">${fmt(G.cash)} Cr</div>
     <div class="li"><span>${esc(L('worth'))}</span><b>${fmt(worth())} Cr</b></div><div class="li"><span>${esc(L('total'))}</span><b style="color:${G.flowAll>=0?'var(--lime)':'#ff6b80'}">${sgn(G.flowAll*60)} Cr${esc(L('perMin'))}</b></div>
     <h3>${esc(L('systems'))}</h3>`+G.sys.map((s,k)=>s.unlocked?`<div class="li"><span><b style="color:hsl(${SYS[k].hue} 90% 72%)">${esc(sname(k))}</b> ${s.done?'✓':''}${s.alert?' <span style="color:var(--red)">⚠</span>':''}<br><small>${s.done?esc(L('sysDoneTag')):goalState(k).map(x=>(x.ok?'✓ ':'')+x.txt).join(' · ')}</small></span><b style="color:${s.flow>=0?'var(--lime)':'#ff6b80'};white-space:nowrap">${sgn(s.flow*60)}</b><button class="btn" data-go="${k}">›</button></div>`:'').join('');
+  if(G.sys.some((s,k)=>k<6&&s.done))h+=`<div class="li"><span>${esc(L('frags'))}</span><b class="fragrow">${fragStr()}</b></div>`;
   h+=`<h3>${esc(L('contracts'))}</h3>`+(G.contracts.length?G.contracts.map(ctHtml).join(''):`<p class="sm">${esc(L('noContracts'))}</p>`);
   h+=`<h3>${esc(L('trainsH'))}</h3>`+G.trains.map(t=>`<div class="li"><span style="color:${t.col};font-weight:700">${esc(t.name)} ${t.fault!==null?'⚡':''}<br><small>${esc(t.state==='jump'?'':sname(sysOfT(t))+' · ')}${esc(statusTxt(t))}</small></span><button class="btn" data-t="${t.id}">›</button></div>`).join('');
   if(G.boosts<3)h+=`<h3>${esc(L('boostT'))}</h3><div class="li"><span>${esc(L('boostD'))}<br><small>${Math.round(G.range)} → ${Math.round(G.range*1.12)}</small></span><button class="btn" id="bo" ${G.cash<c?'disabled':''}>${fmt(c)} Cr</button></div>`;
@@ -1622,7 +1664,7 @@ function openCompany(){
 function showSysDone(k){
   const last=k===SYS.length-1;
   if(last){const card=modal(`<h2>${esc(F('sysDoneT',{s:sname(k)}))}</h2><p class="sub">${esc(L('vaultP'))}</p><button class="btn pri" id="vb" style="width:100%">♥ ${esc(L('vaultT'))}</button>`);on(card,'#vb',openVault);return}
-  const n=k+1,card=modal(`<h2>${esc(F('sysDoneT',{s:sname(k)}))}</h2><div class="big" style="font-size:24px">${esc(F('newSysT',{s:sname(n)}))}</div><p class="sub">${esc(L('newSysP'))}</p>
+  const n=k+1,card=modal(`<h2>${esc(F('sysDoneT',{s:sname(k)}))}</h2><div class="frag"><b>${CODES.vault[k]}</b><span><strong style="display:block">${esc(F('fragT',{n:k+1}))}</strong><small>${esc(L('fragP'))} <span class="fragrow">${fragStr()}</span></small></span></div><div class="big" style="font-size:24px">${esc(F('newSysT',{s:sname(n)}))}</div><p class="sub">${esc(L('newSysP'))}</p>
     <div class="row"><button class="btn ghost" id="st">${esc(L('stay'))}</button><button class="btn pri" id="gt" style="flex:2">${esc(L('goThere'))}</button></div>`);
   on(card,'#st',closeModal);on(card,'#gt',()=>{closeModal();goGal();setTimeout(()=>{if(G&&G.view==='gal')goSys(n)},1400)});
 }
@@ -1637,7 +1679,7 @@ function openReactor(t){
   const els=[0,1,2].map(i=>card.querySelector('#c'+i)),rm=card.querySelector('#rm');
   const draw=()=>{els.forEach((el,i)=>{const c=cores[i];el.className='core'+(c.done?' done':i===active?' on':'');el.querySelector('.z').style.left=c.z*100+'%';el.querySelector('.z').style.width=c.w*100+'%';el.querySelector('.m').style.left=c.m*100+'%'});card.querySelector('#ht').style.width=heat+'%'};
   const lock=()=>{if(!alive||active>2)return;const c=cores[active];
-    if(c.m>=c.z&&c.m<=c.z+c.w){c.done=true;active++;sfx.ok();if(active>2){alive=false;rm.style.color='var(--lime)';rm.textContent=L('fixed');draw();setTimeout(()=>{if(rm.isConnected)closeModal();t.fault=null;t.dark=0;toast(L('fixed'),'good')},700);return}}
+    if(c.m>=c.z&&c.m<=c.z+c.w){c.done=true;active++;sfx.ok();if(active>2){alive=false;rm.style.color='var(--lime)';rm.textContent=L('fixed');draw();setTimeout(()=>{if(rm.isConnected)closeModal();t.fault=null;t.dark=0;stat('fix',1);toast(L('fixed'),'good')},700);return}}
     else{heat+=34;sfx.bad();const el=els[active];el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),350);if(heat>=100){heat=0;reset();rm.style.color='var(--or)';rm.textContent=save.lang==='cs'?'Přehřátí! Kalibrace od začátku.':'Overheated! Calibration restarts.'}}
     draw()};
   on(card,'#lk',lock);card.querySelectorAll('.track').forEach(x=>x.onpointerdown=lock);on(card,'#lt',()=>{alive=false;closeModal()});
@@ -1878,10 +1920,10 @@ function openDefense(done){
   const card=modal(`<h2 style="color:var(--red)">${cs?'Obrana Tortugy':'Tortuga\'s defences'}</h2><p class="sub">${cs?'Sestřel 18 dronů dřív, než doletí k tvému člunu. Klepej na ně (nebo mačkej mezerník). Člun vydrží jen 3 zásahy.':'Shoot down 18 drones before they reach your shuttle. Tap them (or press space). The shuttle survives only 3 hits.'}</p>
     <canvas id="dk" width="300" height="400"></canvas><div class="cmsg" id="dm"></div><button class="btn ghost" id="dc" style="width:100%">${esc(L('retreat'))}</button>`);
   const cvs=card.querySelector('#dk'),c=cvs.getContext('2d'),dm=card.querySelector('#dm');
-  let drones=[],beams=[],sparks=[],kills=0,hull=3,t=0,next=.8,torp=5,alive=true,ended=0,res=null,cd=0,flash=0,last=performance.now();
+  let drones=[],beams=[],sparks=[],kills=0,hull=3,t=0,next=.8,torp=5,alive=true,ended=0,res=null,cd=0,flash=0,last=performance.now(),pop=null;const frag=[];
   const SX=150,SY=360;
   function finish(ok){if(!alive)return;alive=false;closeModal();done(ok)}
-  function shoot(d){d.hp--;beams.push({x:d.x,y:d.y,l:.15});beep(1500,.05,'square',.02);if(d.hp<=0){d.dead=true;kills++;for(let i=0;i<10;i++){const a=Math.random()*7;sparks.push({x:d.x,y:d.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,l:.5,c:d.big?'#ff9f1c':'#ff3b5c'})}}}
+  function shoot(d){d.hp--;beams.push({x:d.x,y:d.y,l:.15});beep(1500,.05,'square',.02);if(d.hp<=0){d.dead=true;kills++;if(kills%3===0&&kills<=NEED){const n=kills/3,dg=CODES.pirate[n-1];frag.push(dg);pop={txt:F('fragDrone',{n})+':',d:dg,l:1.6};beep(1200,.12,'sine',.04)}for(let i=0;i<10;i++){const a=Math.random()*7;sparks.push({x:d.x,y:d.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90,l:.5,c:d.big?'#ff9f1c':'#ff3b5c'})}}}
   cvs.onpointerdown=e=>{if(res||cd>0)return;const r=cvs.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300,y=(e.clientY-r.top)/r.height*400;
     let best=null,bd=28;for(const d of drones){const dd=Math.hypot(d.x-x,d.y-y);if(dd<bd+(d.big?8:0)){bd=dd;best=d}}if(best){cd=.1;shoot(best)}};
   keyH=e=>{if(e.key===' '){e.preventDefault();if(res||cd>0)return;const live=drones.filter(d=>!d.dead).sort((a,b)=>b.y-a.y);if(live[0]){cd=.7;shoot(live[0])}}else if(e.key==='Escape')finish(false)};
@@ -1908,6 +1950,8 @@ function openDefense(done){
     for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=dt;c.globalAlpha=Math.max(0,s.l*2);c.fillStyle=s.c;c.fillRect(s.x-1.5,s.y-1.5,3,3)}c.globalAlpha=1;sparks=sparks.filter(s=>s.l>0);
     c.save();c.translate(SX,SY);c.shadowColor='#ffd34d';c.shadowBlur=flash>0?30:14;c.fillStyle=flash>0&&Math.sin(t*40)>0?'#fff':'#ffd34d';
     c.beginPath();c.moveTo(0,-18);c.lineTo(14,12);c.lineTo(0,6);c.lineTo(-14,12);c.closePath();c.fill();c.restore();c.shadowBlur=0;
+    c.textAlign='center';c.font='700 13px Orbitron,sans-serif';c.fillStyle='#ffd34d';c.fillText(Array.from({length:6},(_,i)=>frag[i]||'_').join(' '),150,94);
+    if(pop){pop.l-=dt;const a=Math.min(1,pop.l*1.5);c.globalAlpha=Math.max(0,a);c.fillStyle='#ffe9a8';c.font='700 15px "Exo 2",sans-serif';c.fillText(pop.txt,150,190);c.font='900 52px Orbitron,sans-serif';c.fillStyle='#ffd34d';c.shadowColor='#ffd34d';c.shadowBlur=20;c.fillText(pop.d,150,246);c.shadowBlur=0;c.globalAlpha=1;if(pop.l<=0)pop=null}
     c.font='700 14px "Exo 2",sans-serif';c.textAlign='left';c.fillStyle='#e9edff';c.fillText(`${Math.min(kills,NEED)} / ${NEED}`,10,390);
     c.textAlign='right';c.fillStyle='#ffd34d';c.fillText((cs?'Trup ':'Hull ')+'♥'.repeat(Math.max(0,hull))+'♡'.repeat(3-Math.max(0,hull)),290,390);
     requestAnimationFrame(loop)};
@@ -1937,23 +1981,37 @@ function destroyBase(b){
 function openSecret(){
   openCode('secret',ok=>{if(!ok)return;const g=G.signal;if(!g)return;save.secret=true;store();G.signal=null;
     const p=mkPlanet({sys:g.sys,gold:1,r:g.r,ph:g.ph,hue:45});rebuildAdj();spawnTrain(p,true);coach('secretOk');boom(g.x,g.y,'#ffd34d',40,g.sys);saveGame()},
-    {cancel:1,title:L('secretT'),text:L('secretP')});
+    {cancel:1,widget:'pulse',title:L('secretT'),text:L('secretP')});
 }
-function openVault(){openCode('vault',ok=>{if(ok){save.vault=true;store();openStory('storyOut',showMessage)}},{cancel:1,title:L('vaultT'),text:L('vaultP')})}
+function whiteOn(){$('white').classList.add('on')}
+function whiteOff(){$('white').classList.remove('on')}
+function openVault(){openCode('vault',ok=>{if(ok){save.vault=true;store();whiteOn();setTimeout(()=>openStory('storyOut',showMessage),2700)}},{cancel:1,title:L('vaultT'),text:L('vaultP')})}
 let fwTimer=0;
 function showMessage(){
-  clearInterval(fwTimer);let n=0;burst();fwTimer=setInterval(()=>{burst();if(++n>14)clearInterval(fwTimer)},700);
+  clearInterval(fwTimer);whiteOn();
   const inGame=G&&!G.demo&&(G.mode==='play');
-  const card=modal(`<h2 style="color:var(--gold)">${esc(L('msgT'))}</h2><div class="msg">${esc(MESSAGE[save.lang])}</div>${inGame?`<p class="sub">${esc(L('freeplay'))}</p>`:''}
-    <button class="btn pri" id="mn" style="width:100%">${esc(L(inGame?'toGame':'back'))}</button>`,'w-msg');
-  on(card,'#mn',()=>{clearInterval(fwTimer);if(inGame)closeModal();else if(window.OR_PREVIEW)openPreview();else openMenu()});
+  const card=modal(`<h2>${esc(L('msgT'))}</h2><div class="msg">${esc(MESSAGE[save.lang])}</div>
+    ${inGame?`<div class="row"><button class="btn" id="eg">${esc(L('endGame'))}</button><button class="btn pri" id="po">${esc(L('playOn'))}</button></div>`:`<button class="btn pri" id="mn" style="width:100%">${esc(L('back'))}</button>`}`,'w-msg light');
+  on(card,'#po',()=>{whiteOff();closeModal();toast(L('freeplay'),'good')});
+  on(card,'#eg',openStats);
+  on(card,'#mn',()=>{whiteOff();if(window.OR_PREVIEW)openPreview();else openMenu()});
+}
+function openStats(){
+  const st=G.stats||{},earned=G.sys.reduce((a,s)=>a+Math.max(0,s.earned),0),fac=G.pl.reduce((a,p)=>a+p.fac.reduce((q,n)=>q+n,0),0),tm=Math.floor(G.t);
+  const rows=[['stTime',Math.floor(tm/3600)?`${Math.floor(tm/3600)} h ${Math.floor(tm%3600/60)} min`:`${Math.floor(tm/60)} min`],['stEarned',fmt(earned)+' Cr'],['stWorth',fmt(worth())+' Cr'],
+    ['stTrains',G.trains.length],['stRails',G.rails.length],['stGates',G.sys.filter(s=>s.gate).length],['stFac',fac],['stTrades',fmt(st.sales||0)],['stUnits',fmt(st.units||0)+' '+L('units')],
+    ['stCt',st.ct||0],['stFix',st.fix||0],['stJumps',st.jumps||0],['stBases',G.sys.reduce((a,s)=>a+s.basesDown,0)],['stBounty',st.bounty||0]];
+  const card=modal(`<h2>${esc(L('statsT'))}</h2><p class="sub">${esc(L('statsP'))}</p>${rows.map(([k,v])=>`<div class="li"><span>${esc(L(k))}</span><b>${esc(String(v))}</b></div>`).join('')}
+    <div class="row" style="margin-top:14px"><button class="btn" id="mm">${esc(L('menu'))}</button><button class="btn pri" id="po">${esc(L('playOn'))}</button></div>`,'w-msg light');
+  on(card,'#po',()=>{whiteOff();closeModal();toast(L('freeplay'),'good')});
+  on(card,'#mm',()=>{whiteOff();closeModal();openMenu()});
 }
 
 /* ======== Save / load ======== */
 const fin=x=>x===Infinity?null:x,inf=x=>x==null?Infinity:x;
 function saveGame(){
   if(!G||G.demo||window.OR_PREVIEW)return;
-  try{const o={v:1,t:G.t,cash:G.cash,cur:G.cur,range:G.range,boosts:G.boosts,tid:G.tid,nid:G.nid,step:G.step,flags:G.flags,nf:fin(G.nextFault),nc:fin(G.nextContract),dq:G.dockQueue,
+  try{const o={v:1,t:G.t,cash:G.cash,cur:G.cur,range:G.range,boosts:G.boosts,tid:G.tid,nid:G.nid,step:G.step,flags:G.flags,nf:fin(G.nextFault),nc:fin(G.nextContract),dq:G.dockQueue,st:G.stats,
     sys:G.sys.map(s=>({u:s.unlocked,d:s.done,g:s.gate,e:s.earned,f:s.flow,t0:s.t0,v:s.visited,bd:s.basesDown,bs:s.basesSpawned,nb:fin(s.nextBase),sg:fin(s.sigAt),wa:fin(s.wildAt),sn:fin(s.storm.next),ck:s.clk,c0:s.c0})),
     pl:G.pl.map(p=>({id:p.id,k:p.key,s:p.m.map(m=>Math.round(m.s*10)/10),f:p.fac,gold:p.gold?{sys:p.sys,r:p.r,ph:p.ph}:null})),
     rails:G.rails.map(r=>[r.a,r.b,r.cost]),
@@ -1965,7 +2023,7 @@ function saveGame(){
 function loadGame(){
   let o;try{o=JSON.parse(localStorage.getItem(SAVEKEY)||'null')}catch(e){o=null}if(!o||o.v!==1)return false;
   try{
-    newGame({skeleton:true});G.t=o.t;G.cash=o.cash;G.range=o.range;G.boosts=o.boosts;G.flags=o.flags||{};G.step=o.step||0;G.nextFault=inf(o.nf);G.nextContract=inf(o.nc);G.dockQueue=o.dq||[];
+    newGame({skeleton:true});G.t=o.t;G.cash=o.cash;G.range=o.range;G.boosts=o.boosts;G.flags=o.flags||{};G.step=o.step||0;G.nextFault=inf(o.nf);G.nextContract=inf(o.nc);G.dockQueue=o.dq||[];G.stats=o.st||{};
     o.sys.forEach((x,k)=>{const s=G.sys[k];Object.assign(s,{unlocked:x.u,done:x.d,gate:x.g,earned:x.e,flow:x.f||0,t0:x.t0,visited:x.v,basesDown:x.bd,basesSpawned:x.bs,nextBase:inf(x.nb),sigAt:inf(x.sg),wildAt:inf(x.wa)});s.storm.next=inf(x.sn);s.clk=x.ck!=null?x.ck:G.t;s.c0=x.c0!=null?x.c0:x.t0});
     const sorted=o.pl.slice().sort((a,b)=>{const ma=a.k&&SYS[+a.k.split(':')[0]].pl[+a.k.split(':')[1]].moon!==undefined,mb=b.k&&SYS[+b.k.split(':')[0]].pl[+b.k.split(':')[1]].moon!==undefined;return ma-mb});
     for(const x of sorted){let p;
@@ -2009,9 +2067,9 @@ function openPreview(){
   const cs=save.lang==='cs';
   const items=[['boot',cs?'Úvodní kód':'Start code'],['story',cs?'Příběh – úvod':'Story intro'],['hangar',cs?'Hangár: Anicia':'Hangar: Anicia'],['how',cs?'Jak se hraje':'How to play'],['tut',cs?'Začátek hry a tutoriál':'Game start and tutorial'],['tips',cs?'Všechna informační okna':'All info pop-ups'],
     ...SYS.map((S,k)=>['sys'+k,(cs?'Soustava ':'System ')+(k+1)+': '+sname(k)]),
-    ['gal',cs?'Mapa galaxie':'Galaxy map'],['reactor',cs?'Minihra: reaktor':'Mini-game: reactor'],['dock',cs?'Minihra: dokování':'Mini-game: docking'],['workshop',cs?'Dílna soupravy':'Train workshop'],['defense',cs?'Tortuga: obrana dronů':'Tortuga: drone defence'],
-    ['done',cs?'Splněná soustava':'System complete'],['secret',cs?'Stará stanice (kód prvního rande)':'Old Station (first date code)'],['pirate',cs?'Útok na Tortugu (kód narozenin)':'Raid on Tortuga (birthday code)'],
-    ['final',cs?'Finále: Aafébská schránka, konec příběhu a zpráva':'Finale: Aaphebian chest, story ending and message'],['msg',cs?'Jen závěrečná zpráva':'Final message only']];
+    ['gal',cs?'Mapa galaxie':'Galaxy map'],['wake',cs?'Spící planety se probouzejí':'Sleeping planets waking up'],['send',cs?'Poslat soupravu na mapě':'Send a train on the map'],['route',cs?'Obchodní trasa na mapě':'Trade route on the map'],['cross',cs?'Poslat soupravu do jiné soustavy':'Send a train to another system'],['reactor',cs?'Minihra: reaktor':'Mini-game: reactor'],['dock',cs?'Minihra: dokování':'Mini-game: docking'],['workshop',cs?'Dílna soupravy':'Train workshop'],['defense',cs?'Tortuga: obrana dronů':'Tortuga: drone defence'],
+    ['done',cs?'Splněná soustava':'System complete'],['secret',cs?'Stará stanice (kód ze signálu)':'Old Station (code from the signal)'],['pirate',cs?'Útok na Tortugu (kód z dronů)':'Raid on Tortuga (code from the drones)'],
+    ['final',cs?'Finále: Aafébská schránka, konec příběhu a zpráva':'Finale: Aaphebian chest, story ending and message'],['msg',cs?'Jen závěrečná zpráva':'Final message only'],['stats',cs?'Statistiky na konci hry':'End-of-game stats']];
   const card=modal(`<div class="logo" style="font-size:34px">Orbital Rails</div><h2 style="margin-top:8px">${cs?'Náhled hry':'Game preview'}</h2>
     <p class="sub">${cs?'Klepni na krok a podívej se na něj bez hraní. Tlačítkem „Náhled“ vpravo nahoře se sem kdykoli vrátíš. Nic se tu neukládá, takže to neovlivní jeho hru.':'Tap a step to see it without playing. The “Preview” button at the top right brings you back any time. Nothing is saved here, so it won\'t affect his game.'}</p>
     <div class="pl">${items.map(([k,n])=>`<button data-pv="${k}">${esc(n)}</button>`).join('')}</div>
@@ -2020,8 +2078,8 @@ function openPreview(){
   on(card,'[data-pv]',(e,b)=>pvGo(b.dataset.pv));bindFoot(card,openPreview);
 }
 function pvGo(k){
-  save.tips=[];closeModal();$('pvBtn').hidden=false;$('coach').hidden=true;$('toasts').innerHTML='';
-  if(k==='boot'){openCode('boot',()=>openPreview(),{logo:1,cancel:1,title:L('bootT'),text:L('bootP')});return}
+  save.tips=[];closeModal();whiteOff();$('pvBtn').hidden=false;$('coach').hidden=true;$('toasts').innerHTML='';
+  if(k==='boot'){openCode('boot',()=>openPreview(),{logo:1,cancel:1,widget:'stars',title:L('bootT'),text:L('bootP')});return}
   if(k==='story'){openStory('storyIn',openPreview);return}
   if(k==='how'){openHow(openPreview);return}
   if(k==='hangar'){openHangar(openPreview);return}
@@ -2032,15 +2090,18 @@ function pvGo(k){
     for(const id of Object.keys(TIPS.cs))tip(id,{p:pname(np),o:np,g:()=>gname(7).toLowerCase(),gs:[7],k:2,t,r:G.rails.find(r=>r.sys===2)});return}
   if(k.startsWith('sys')){pvWorld(+k.slice(3));return}
   if(k==='gal'){pvWorld(6);goGal();return}
+  if(k==='wake'){fireworks=[];newGame();showHud(true);goSys(0);G.flags.f1=G.flags.c1=G.flags.tz=1;const s=G.sys[0];s.clk=s.c0+86;G.hold=false;return}
+  if(k==='send'||k==='route'||k==='cross'){pvWorld(2);const t=G.trains.find(t=>sysOfT(t)===2&&!t.gold)||G.trains[0];startPick(k==='route'?'route':'send',t);if(k==='route'){G.pick.stops=[];pickRender()}if(k==='cross')goGal();return}
   if(k==='reactor'){pvWorld(1);const t=G.trains.find(t=>!t.gold);t.fault=30;openReactor(t);return}
   if(k==='dock'){pvWorld(0);dockTrain(G.cat['0:0']);return}
   if(k==='done'){pvWorld(1);G.sys[1].visited=true;goSys(0);$('coach').hidden=true;showSysDone(0);return}
   if(k==='secret'){pvWorld(3);if(!G.signal){G.signal={sys:3,r:260,w:.05,ph:0};positions()}openSecret();return}
   if(k==='pirate'){pvWorld(5);let b=G.bases.find(b=>b.sys===5);if(!b){b={sys:5,r:350,w:-.07,ph:1,x:0,y:0,born:G.t,nextRaid:clk(5)+30};G.bases.push(b);positions()}openBase(b);return}
-  if(k==='final'){pvWorld(6);$('coach').hidden=true;showSysDone(6);return}
-  if(k==='msg'){showMessage();return}
+  if(k==='final'){pvWorld(6);G.sys.forEach((s,i)=>{if(i<6)s.done=true});$('coach').hidden=true;showSysDone(6);return}
+  if(k==='msg'){pvWorld(6);G.sys.forEach((s,i)=>{if(i<6)s.done=true});showMessage();return}
+  if(k==='stats'){pvWorld(6);G.stats={sales:412,units:8240,ct:17,fix:23,jumps:96,bounty:8};whiteOn();openStats();return}
 }
-$('pvBtn').onclick=()=>{sfx.click();openPreview()};
+$('pvBtn').onclick=()=>{sfx.click();whiteOff();$('story').hidden=true;document.body.classList.remove('storying');openPreview()};
 
 /* ======== Boot ======== */
 let last=performance.now(),tipLast=last;
@@ -2056,7 +2117,7 @@ function frame(now){
   render();requestAnimationFrame(frame);
 }
 resize();newGame({demo:true});
-if(window.OR_PREVIEW)openPreview();else if(save.boot||TEST)openMenu();else openCode('boot',()=>{save.boot=true;store();openMenu()},{logo:1,title:L('bootT'),text:L('bootP')});
+if(window.OR_PREVIEW)openPreview();else if(save.boot||TEST)openMenu();else openCode('boot',()=>{save.boot=true;store();openMenu()},{logo:1,widget:'stars',title:L('bootT'),text:L('bootP')});
 requestAnimationFrame(frame);
 window.__OR={get G(){return G},startPick,pickAt,endPick,ghosts,setZ:z=>{Z=z;fit();clampPan()},w2s:(x,y)=>w2s(x,y),get MUS(){return MUS},get AC(){return AC},showSysDone,openVault,update,w2s,galXY,tryRail,minDist,price,autoTrade,spawnTrain,openPlanet,openTrain,openRoute,openCompany,openGate,openReactor,openDock,openBase,openSecret,openHow,
   tip,tipClear,openWorkshop,worth,railCost,trainCost,facCost,gateCost,goalState,destroyBase,goSys,goGal,saveGame,loadGame,startNew,unlockSystem,rebuildAdj,laneOpen,sysOfT,costTo};
