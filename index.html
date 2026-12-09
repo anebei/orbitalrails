@@ -220,7 +220,7 @@ body.held #toasts{bottom:170px}
 .stnav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(780px,100%);margin:0 auto}
 #stDots{display:flex;gap:7px}#stDots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}#stDots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
 #stNext{min-width:150px}
-.cwid{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:360/100;margin:6px auto 10px;border-radius:12px;background:radial-gradient(ellipse at center,rgba(40,30,90,.55),rgba(5,6,20,.7));border:1px solid rgba(255,255,255,.08)}
+.cwid{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:360/100;margin:6px auto 10px;border-radius:12px;background:radial-gradient(ellipse at center,rgba(40,30,90,.55),rgba(5,6,20,.7));border:1px solid rgba(255,255,255,.08)}
 .frag{display:flex;align-items:center;gap:14px;margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:rgba(255,211,77,.07);border:1px solid rgba(255,211,77,.4)}
 .frag b{font-family:Orbitron,sans-serif;font-size:34px;color:var(--gold);text-shadow:0 0 14px rgba(255,211,77,.7);min-width:34px;text-align:center}
 .frag small{display:block;color:var(--dim);margin-top:2px}.fragrow{font-family:Orbitron,sans-serif;letter-spacing:.25em;color:var(--gold)}
@@ -329,7 +329,7 @@ storm:'Sluneční bouře! Část plazmových drah je na chvíli mimo provoz.',
 vaultT:'Aafébská schránka',vaultP:'V srdci galaxie čeká Aafébská schránka. Otevře ji šestimístný kód složený z úlomků, které jsi cestou sbíral.',msgT:'Zpráva pro kapitána',freeplay:'Galaxie je tvoje. Hra pokračuje – obchoduj dál, jak dlouho chceš.',toGame:'Zpátky do hry',time:'Čas',
 cBoot:['Kód je zapsaný ve hvězdách nad políčky. Každé souhvězdí je jedna číslice.','Hvězdy jsou teď spojené čarami – podívej se znovu.','První dvě souhvězdí jsou 2 a 0.'],
 cPirate:['Heslo komory jsi zachytil z trosek dronů – každý třetí sestřelený dron prozradil jednu číslici.','Zachycené fragmenty: 2 7 0 3 0 0'],
-cSecret:['Signál vysílá šest skupin záblesků. Každá skupina je jedna číslice – spočítej záblesky.','Jedno dlouhé svícení bez přerušení znamená nulu.','Začíná to 0 6 …'],
+cSecret:['Signál vysílá šest skupin záblesků. Každá skupina je jedna číslice – spočítej záblesky.','Skupina, ve které nic neblikne, znamená nulu. Záblesky se ti počítají v okýnkách dole.','Začíná to 0 6 …'],
 cVault:['Každá splněná soustava ti dala jeden úlomek aafébského kódu – v pořadí, v jakém jsi soustavy splnil.','Tvoje úlomky: {f}'],
 g0:'Led',g1:'Ruda',g2:'Potraviny',g3:'Palivo',g4:'Slitiny',g5:'Kometový rum',g6:'Krystaly',g7:'Kvantová jádra',g8:'Mlhovinový plyn',g9:'Aafébské relikvie',
 story:'Příběh',
@@ -391,7 +391,7 @@ storm:'Solar storm! Some plasma rails are out of service for a while.',
 vaultT:'The Aaphebian chest',vaultP:'The Aaphebian chest waits in the heart of the galaxy. It opens with a six-digit code made of the fragments you collected along the way.',msgT:'A message for the captain',freeplay:'The galaxy is yours. The game goes on – keep trading as long as you like.',toGame:'Back to the game',time:'Time',
 cBoot:['The code is written in the stars above the boxes. Each constellation is one digit.','The stars are now joined with lines – take another look.','The first two constellations are 2 and 0.'],
 cPirate:['You picked up the airlock code from the drone wreckage – every third drone you shot down gave away one digit.','Fragments you picked up: 2 7 0 3 0 0'],
-cSecret:['The signal sends six groups of flashes. Each group is one digit – count the flashes.','One long glow without a break means zero.','It starts with 0 6 …'],
+cSecret:['The signal sends six groups of flashes. Each group is one digit – count the flashes.','A group in which nothing flashes means zero. The flashes are counted in the boxes below.','It starts with 0 6 …'],
 cVault:['Every completed system gave you one fragment of the Aaphebian code – in the order you completed them.','Your fragments: {f}'],
 g0:'Ice',g1:'Ore',g2:'Food',g3:'Fuel',g4:'Alloys',g5:'Comet rum',g6:'Crystals',g7:'Quantum cores',g8:'Nebula gas',g9:'Aaphebian relics',
 story:'Story',
@@ -1030,7 +1030,8 @@ function renderGalaxy(c){
     c.font='700 13px "Exo 2",sans-serif';c.fillStyle=u?'#eef1ff':'rgba(200,210,255,.38)';c.fillText(sname(k),x,y+r+22);
     if(!G.demo){c.font='600 12px "Exo 2",sans-serif';
       if(u){const pm=s.flow*60;c.fillStyle=pm>=0?'#a6ff4d':'#ff6b80';c.fillText((pm>=0?'+':'')+fmt(pm)+' Cr/min',x,y+r+37);if(s.done){c.fillStyle='#ffd34d';c.font='800 14px "Exo 2",sans-serif';c.fillText('✓',x+r+10,y-r-2)}}
-      else{c.strokeStyle='rgba(200,210,255,.45)';c.lineWidth=1.6;c.beginPath();c.arc(x,y-3,3.5,Math.PI,0);c.stroke();c.fillStyle='rgba(200,210,255,.45)';c.fillRect(x-5,y-2,10,7)}}
+      else{c.strokeStyle='rgba(200,210,255,.45)';c.lineWidth=1.6;c.beginPath();c.arc(x,y-3,3.5,Math.PI,0);c.stroke();c.fillStyle='rgba(200,210,255,.45)';c.fillRect(x-5,y-2,10,7)}
+      if(k===SYS.length-1&&G.sys.some((q,j)=>j<6&&q.done)&&!save.vault){c.font='700 13px Orbitron,sans-serif';c.fillStyle='#ffd34d';c.shadowColor='#ffd34d';c.shadowBlur=8;c.fillText('◆ '+fragStr(),x,y+r+(u?54:38));c.shadowBlur=0}}
   });
 }
 function renderSystem(c){
@@ -1397,22 +1398,45 @@ const sysTag=k=>`<span class="pill" style="color:hsl(${SYS[k].hue} 90% 72%)">${e
 /* --- code puzzles: the boot code is written in the stars, the Old Station signal flashes its digits --- */
 const SEG7={a:[[0,0],[1,0]],b:[[1,0],[1,1]],c:[[1,1],[1,2]],d:[[0,2],[1,2]],e:[[0,1],[0,2]],f:[[0,0],[0,1]],g:[[0,1],[1,1]]};
 const DIG7=['abcdef','bc','abged','abgcd','fgbc','afgcd','afgedc','abc','abcdefg','abcdfg'];
+/* hand-drawn digit shapes in a 1×2 box, as star strokes */
+const GLYPH=[
+  [[[.5,0],[.88,.25],[1,1],[.88,1.75],[.5,2],[.12,1.75],[0,1],[.12,.25],[.5,0]]],
+  [[[.2,.45],[.6,0],[.6,1],[.6,2]]],
+  [[[.05,.5],[.3,.06],[.72,.04],[.95,.45],[.72,1.02],[.36,1.5],[0,2],[.5,2],[1,2]]],
+  [[[.05,.25],[.5,0],[.95,.4],[.5,.95],[.95,1.5],[.5,2],[.05,1.8]]],
+  [[[.75,2],[.75,1.05],[.75,0],[.38,.55],[0,1.4],[.5,1.4],[1,1.4]]],
+  [[[.95,0],[.2,0],[.1,.85],[.55,.75],[.95,1.2],[.75,1.85],[.3,2],[0,1.8]]],
+  [[[.85,.1],[.4,.3],[.05,1.1],[.15,1.8],[.55,2],[.95,1.65],[.85,1.15],[.45,1.05],[.05,1.3]]],
+  [[[0,0],[.5,0],[1,0],[.7,.7],[.45,1.4],[.3,2]]],
+  [[[.5,1],[.9,.5],[.5,0],[.1,.5],[.5,1],[.95,1.5],[.5,2],[.05,1.5],[.5,1]]],
+  [[[.95,.6],[.65,1],[.25,.95],[0,.55],[.2,.1],[.6,0],[.95,.3],[.95,.6],[.82,1.3],[.45,2]]]];
 const WIDGET={
-  stars(c,t,lvl,code){c.clearRect(0,0,360,100);
-    for(let i=0;i<46;i++){const x=(i*73.31)%360,y=(i*41.77)%100,a=.12+.12*Math.sin(t*1.3+i);c.fillStyle=`rgba(200,210,255,${a})`;c.fillRect(x,y,1.3,1.3)}
-    const W=22,HH=30;
-    code.split('').forEach((ch,i)=>{const ox=29+i*56,oy=20,segs=DIG7[+ch].split(''),pts=new Map();
-      for(const sg of segs){const [[x1,y1],[x2,y2]]=SEG7[sg];for(const [x,y] of [[x1,y1],[x2,y2],[(x1+x2)/2,(y1+y2)/2]])pts.set(x+','+y,[ox+x*W,oy+y*HH])}
-      if(lvl>=2){c.strokeStyle='rgba(150,195,255,.5)';c.lineWidth=1.3;for(const sg of segs){const [[x1,y1],[x2,y2]]=SEG7[sg];c.beginPath();c.moveTo(ox+x1*W,oy+y1*HH);c.lineTo(ox+x2*W,oy+y2*HH);c.stroke()}}
-      let j=0;for(const [,[x,y]] of pts){j++;const tw=.65+.35*Math.sin(t*2.2+i*1.7+j*2.3),jx=lvl>=2?0:Math.sin(i*7+j*3)*1.5,jy=lvl>=2?0:Math.cos(i*5+j*7)*1.5;
-        c.fillStyle=`rgba(255,250,228,${tw})`;c.shadowColor='#bfe3ff';c.shadowBlur=7;c.beginPath();c.arc(x+jx,y+jy,1.7+.6*tw,0,7);c.fill()}c.shadowBlur=0})},
+  stars(c,t,lvl,code){c.clearRect(0,0,360,140);
+    if(!WIDGET._sk||WIDGET._sk.code!==code){/* build once: small curved digit constellations hidden among decoy stars */
+      let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+      const W=14,HH=12,OY=[24,70,40,84,32,62],dig=[];
+      code.split('').forEach((ch,i)=>{const ox=32+i*55+Math.round(rnd()*12),oy=OY[i],rot=(rnd()-.5)*.35,cs=Math.cos(rot),sn=Math.sin(rot);
+        const tf=([x,y])=>{const dx=(x-.5)*W,dy=(y-1)*HH;return [ox+W/2+dx*cs-dy*sn,oy+HH+dx*sn+dy*cs]};
+        const strokes=GLYPH[+ch].map(st=>st.map(tf)),pts=[];for(const st of strokes)for(const q of st)if(!pts.some(r=>Math.hypot(r[0]-q[0],r[1]-q[1])<2.5))pts.push(q);
+        dig.push({strokes,pts})});
+      const all=dig.flatMap(d=>d.pts),dec=[];
+      for(let n=0;n<400&&dec.length<150;n++){const x=6+rnd()*348,y=6+rnd()*128;if(all.some(([a,b])=>Math.hypot(a-x,b-y)<7)||dec.some(([a,b])=>Math.hypot(a-x,b-y)<5))continue;dec.push([x,y,rnd()])}
+      WIDGET._sk={code,dig,dec}}
+    const S=WIDGET._sk,star=(x,y,ph,big)=>{const tw=.55+.45*Math.sin(t*2+ph*9);c.fillStyle=`rgba(255,250,228,${.35+.55*tw})`;c.beginPath();c.arc(x,y,(big?1.6:1.1+ph*.9)+.4*tw,0,7);c.fill()};
+    if(lvl>=2){c.strokeStyle='rgba(150,195,255,.6)';c.lineWidth=1.2;c.lineJoin='round';for(const d of S.dig)for(const st of d.strokes){c.beginPath();st.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}}
+    c.shadowColor='#bfe3ff';c.shadowBlur=4;for(const [x,y,ph] of S.dec)star(x,y,ph,false);
+    S.dig.forEach((d,i)=>d.pts.forEach(([x,y],j)=>star(x,y,((i*7+j*3)%10)/10,true)));c.shadowBlur=0},
   pulse(c,t,lvl,code){c.clearRect(0,0,360,100);const ev=[],grp=[];let T=.6;
-    code.split('').forEach((ch,i)=>{const d=+ch,g0=T;if(d===0){ev.push([T,T+1.4]);T+=1.4}else for(let k=0;k<d;k++){ev.push([T,T+.22]);T+=.22+(k<d-1?.28:0)}grp.push([g0,T]);T+=1.1});T+=1.4;
-    const tt=t%T;let on=false;for(const [a,b] of ev)if(tt>=a&&tt<b)on=true;const cur=grp.findIndex(([a,b])=>tt>=a-.15&&tt<b+.6);
-    const x=180,y=40;for(let i=0;i<46;i++){c.fillStyle='rgba(200,210,255,.15)';c.fillRect((i*73.31)%360,(i*41.77)%100,1.2,1.2)}
-    const g=c.createRadialGradient(x,y,0,x,y,on?34:18);g.addColorStop(0,on?'rgba(255,240,180,1)':'rgba(255,211,77,.35)');g.addColorStop(.35,on?'rgba(255,211,77,.9)':'rgba(255,211,77,.15)');g.addColorStop(1,'rgba(255,211,77,0)');
-    c.fillStyle=g;c.beginPath();c.arc(x,y,on?34:18,0,7);c.fill();c.fillStyle=on?'#fff6d0':'#6b5a22';c.beginPath();c.arc(x,y,7,0,7);c.fill();
-    for(let i=0;i<6;i++){const sx=180+(i-2.5)*34;c.strokeStyle=i===cur?'#ffd34d':'rgba(255,255,255,.18)';c.lineWidth=i===cur?2:1;c.beginPath();c.roundRect(sx-12,78,24,10,4);c.stroke();if(i===cur){c.fillStyle='rgba(255,211,77,.35)';c.fill()}}}
+    code.split('').forEach((ch,i)=>{const d=+ch,g0=T;if(d===0)T+=1.3;else for(let k=0;k<d;k++){ev.push([T,T+.24,i]);T+=.24+(k<d-1?.32:0)}grp.push([g0,T]);T+=1.1});T+=1.6;
+    const tt=t%T;let on=false;const seen=[0,0,0,0,0,0];for(const [a,b,i] of ev){if(tt>=a&&tt<b)on=true;if(tt>=a)seen[i]++}
+    const cur=grp.findIndex(([a,b])=>tt>=a-.1&&tt<b+.55);
+    for(let i=0;i<46;i++){c.fillStyle='rgba(200,210,255,.15)';c.fillRect((i*73.31)%360,(i*41.77)%100,1.2,1.2)}
+    const x=180,y=34,g=c.createRadialGradient(x,y,0,x,y,on?30:16);g.addColorStop(0,on?'rgba(255,240,180,1)':'rgba(255,211,77,.3)');g.addColorStop(.35,on?'rgba(255,211,77,.9)':'rgba(255,211,77,.12)');g.addColorStop(1,'rgba(255,211,77,0)');
+    c.fillStyle=g;c.beginPath();c.arc(x,y,on?30:16,0,7);c.fill();c.fillStyle=on?'#fff6d0':'#5a4b1c';c.beginPath();c.arc(x,y,6,0,7);c.fill();
+    for(let i=0;i<6;i++){const sx=180+(i-2.5)*50,done=grp[i]&&tt>=grp[i][0]-.1;c.strokeStyle=i===cur?'#ffd34d':'rgba(255,255,255,.2)';c.lineWidth=i===cur?2:1;c.beginPath();c.roundRect(sx-20,70,40,22,6);c.stroke();
+      if(i===cur){c.fillStyle='rgba(255,211,77,.15)';c.fill()}
+      const n=seen[i];if(done&&n===0&&tt>grp[i][1]-.2){c.strokeStyle='rgba(255,211,77,.5)';c.lineWidth=1.5;c.beginPath();c.arc(sx,81,4,0,7);c.stroke()}
+      for(let k=0;k<n;k++){const cols=Math.min(n,5),row=Math.floor(k/5),col=k%5,rowN=Math.min(5,n-row*5);c.fillStyle='#ffd34d';c.beginPath();c.arc(sx+(col-(rowN-1)/2)*6.5,(n>5?77:81)+row*7,2.3,0,7);c.fill()}}}
 };
 function fragStr(){return CODES.vault.split('').map((d,k)=>G&&G.sys[k]&&G.sys[k].done?d:'_').join(' ')}
 function openCode(key,done,opt={}){
@@ -1434,7 +1458,7 @@ function openCode(key,done,opt={}){
   card.querySelector('.pad').onclick=e=>{const b=e.target.closest('button');if(b)press(b.dataset.d)};
   on(card,'#ch',hint);on(card,'#cc',()=>{clearInterval(tid);closeModal();done(false)});
   keyH=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('x');else if(e.key==='Escape'&&opt.cancel){clearInterval(tid);closeModal();done(false)}};
-  if(opt.widget){const cw=card.querySelector('#cw'),dpr=Math.min(2,devicePixelRatio||1);cw.width=360*dpr;cw.height=100*dpr;const cx=cw.getContext('2d');cx.scale(dpr,dpr);const t0=performance.now();
+  if(opt.widget){const cw=card.querySelector('#cw'),dpr=Math.min(2,devicePixelRatio||1),wh=opt.widget==='stars'?140:100;cw.width=360*dpr;cw.height=wh*dpr;cw.style.aspectRatio='360/'+wh;const cx=cw.getContext('2d');cx.scale(dpr,dpr);const t0=performance.now();
     const loop=now=>{if(!cw.isConnected)return;WIDGET[opt.widget](cx,(now-t0)/1000,shown,CODES[key]);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
   if(opt.timer){const tm=card.querySelector('#tm'),tick=()=>{if(!tm.isConnected){clearInterval(tid);return}tleft-=.1;tm.textContent=(save.lang==='cs'?'Zbývá ':'Time left ')+Math.max(0,Math.ceil(tleft))+' s';tm.classList.toggle('low',tleft<12);if(tleft<=0){clearInterval(tid);closeModal();done(false)}};tick();tid=setInterval(tick,100)}
   draw();
@@ -1492,7 +1516,7 @@ function openStory(key,done){
 function startNew(){fireworks=[];newGame();showHud(true);$('toasts').innerHTML='';goSys(0);G.fade=1;tutStep(1);for(const k of ['hud','planet','chips','cash','time','menu','coBtn'])tip(k);saveGame()}
 function setLang(){save.lang=save.lang==='cs'?'en':'cs';store();document.documentElement.lang=save.lang;if(G){G.hudKey=G.chipsKey='';for(const t of G.trains)if(t.gold)t.name=save.lang==='cs'?'Zlatý šíp':'Golden Arrow'}if(coachKey)coach(coachKey,true);tipsRelang()}
 function openPause(){
-  const card=modal(`<h2>${esc(L('pause'))}</h2><p class="sub">${esc(L('time'))} ${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</p>
+  const card=modal(`<h2>${esc(L('pause'))}</h2><p class="sub">${esc(L('time'))} ${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</p>${G.sys.some((q,j)=>j<6&&q.done)?`<div class="li" style="margin-bottom:10px"><span>${esc(L('frags'))}</span><b class="fragrow">${fragStr()}</b></div>`:''}
     <div class="col"><button class="btn pri" id="rs">${esc(L('resume'))}</button><button class="btn" id="hw">${esc(L('how'))}</button><button class="btn" id="mn">${esc(L('menu'))}</button>
     </div>${menuFoot()}`);
   on(card,'#hw',()=>openHow(openPause));on(card,'#rs',closeModal);on(card,'#mn',()=>{closeModal();openMenu()});
@@ -2052,7 +2076,7 @@ function pvConnect(j){
 }
 function pvWorld(k){
   fireworks=[];newGame();showHud(true);G.cash=150000;G.step=0;G.flags.f1=G.flags.c1=G.flags.tz=1;
-  for(let j=1;j<=k;j++)unlockSystem(j);
+  for(let j=1;j<=k;j++){unlockSystem(j);G.sys[j-1].done=true}
   G.t=200;G.sys.forEach(s=>{if(s.unlocked){s.clk=200;s.c0=0}});processQueue();positions();
   for(let j=0;j<=k;j++){pvConnect(j);if(k>=1)G.sys[j].gate=true;const y=G.pl.find(p=>p.sys===j&&p.yard);if(G.trains.filter(t=>sysOfT(t)===j).length<2)spawnTrain(y)}
   rebuildAdj();
