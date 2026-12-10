@@ -200,7 +200,8 @@ body.held #toasts{bottom:170px}
 .langpill button.on{opacity:1;filter:none;background:rgba(34,211,255,.18);box-shadow:inset 0 0 0 1px var(--edge)}
 .langpill svg{border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .ib.snd{color:var(--ink)}.ib.snd.off{color:var(--dim)}
-.volw{display:flex;align-items:center;gap:10px}
+.lform label{display:block;margin:10px 0;font-size:13px;color:var(--dim)}.lform .inp{display:block;width:100%;margin-top:5px}.admbox{max-height:min(52vh,520px);overflow:auto;padding-right:4px}.admbox .li .btn{flex:none}
+.vols{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.volw{display:flex;align-items:center;gap:8px}
 .volw input{width:clamp(90px,26vw,140px);accent-color:var(--cy);height:28px;cursor:pointer}
 .art svg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12)}
 .stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.stats span{padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.06);font-size:13px;color:var(--dim)}.stats b{color:var(--ink)}
@@ -282,6 +283,8 @@ The treasure in this chest isn't credits, or relics of the Ancient Aaphebes, or 
 Merry Christmas, my husband. I love you!
 Your Anežka ♥`};
 const CODES={boot:'200299',pirate:'270300',secret:'060715',vault:'130822'};
+/* Adresa webové aplikace z Google Apps Scriptu (Nasadit → Webová aplikace). Prázdné = hra bez účtů, ukládá jen do prohlížeče. */
+const SERVER_URL='https://script.google.com/macros/s/AKfycbzL0LUZ2i8ZZgL8Gp4RijXLRe5rr1c9Cipz1fqIFb9oR6Fs6FClJV-Ql9IODwbU7yJI/exec';
 
 const STR={cs:{
 sub:'Orbitální dráhy',bootT:'Kapitánská autorizace',bootP:'Tahle galaxie čeká na svého kapitána. Zadej šestimístný přístupový kód.',
@@ -292,7 +295,7 @@ gEarn:'Vydělej {n} Cr v této soustavě',gGates:'Postav {n} skokové brány (ce
 sysDoneTag:'Soustava splněna',galaxy:'Galaxie',systems:'Soustavy',here:'Tady',total:'Celkem',perMin:'/min',company:'Společnost',dockBtn:'Zadokovat soupravu',
 pause:'Pauza',resume:'Pokračovat',menu:'Hlavní menu',
 tooFar:'Moc daleko – mezi těmito planetami se plazmová dráha nikdy neudrží.',railExists:'Tady už plazmová dráha vede.',noMoney:'Na to nemáš dost kreditů.',railBuilt:'Plazmová dráha zažehnuta (−{n} Cr)',
-unreach:'{c}: cíl není napojený.',fragT:'Úlomek aafébského kódu {n}/6',fragP:'Schovej si ho – na konci cesty se bude hodit.',frags:'Úlomky aafébského kódu',fragDrone:'Fragment hesla {n}/6',endGame:'Ukončit hru',playOn:'Hrát dál',statsT:'Tvoje cesta galaxií',stTime:'Čas ve hře',stEarned:'Vyděláno celkem',stWorth:'Jmění',stTrains:'Soupravy',stRails:'Plazmové dráhy',stGates:'Skokové brány',stFac:'Továrny',stTrades:'Prodeje v přístavech',stUnits:'Prodané zboží',stCt:'Splněné zakázky',stFix:'Opravené reaktory',stJumps:'Skoky hyperprostorem',stBases:'Dobyté pirátské základny',stBounty:'Sestřelení lupiči',units:'ks',statsP:'Galaxie je propojená. Děkuju, že jsi hrál.',pickSend:'Klepni na planetu, kam má jet.',pickRoute:'Klepej na planety v pořadí zastávek. Klepnutím znovu na první zastávku nebo tlačítkem Uložit trasu dokončíš.',pickTime:'Čas stojí, dokud nevybereš.',pickList:'Seznam',pickUndo:'Zpět',pickCancel:'Zrušit',pickGate:'Na bráně souprava nezastavuje – vyber planetu.',pickNC:'Sem zatím nevede žádná dráha.',sentTo:'{c} jede na {p}.',routeSet:'{c} má novou obchodní trasu.',pickNone:'Zatím žádné zastávky.',pickOther:'Do jiné soustavy: otevři galaxii (✦), klepni na soustavu a pak na planetu.',pickGal:'Klepni na soustavu, kam má jet.',pickMap:'Vybrat na mapě',ghostTxt:'Převodní uzly na planetě {p} zatím spí. Probudí se asi za {n}.',ghostSoon:'Převodní uzly na planetě {p} se právě probouzejí.',sleeps:'spí · {n}',wake:'Na planetě {p} se probudily převodní uzly!',faultT:'{c} ({s}): přehřátý reaktor! Souprava stojí.',blackout:'{c}: reaktor vypadl a část nákladu shořela.',fixed:'Reaktor stabilizován.',
+unreach:'{c}: cíl není napojený.',lgT:'Přihlášení kapitána',lgP:'Přihlas se ke svému účtu. Hra se ti uloží, takže můžeš pokračovat na kterémkoli zařízení.',rgT:'Nový kapitán',rgP:'Vytvoř si účet kapitána. Jméno a heslo si dobře zapamatuj.',lgName:'Jméno kapitána',lgPass:'Heslo',lgPass2:'Heslo znovu',lgGo:'Přihlásit se',rgGo:'Vytvořit účet',lgToReg:'Nemáš účet? Vytvoř si ho',lgToLog:'Už máš účet? Přihlas se',lgWait:'Spojuji se se serverem…',eNouser:'Kapitán s tímhle jménem neexistuje.',eBadpass:'Špatné heslo.',eExists:'Tohle jméno už má jiný kapitán.',eName:'Jméno musí mít 2–24 znaků.',ePass:'Heslo musí mít aspoň 4 znaky.',eMatch:'Hesla se neshodují.',eNet:'Nepodařilo se spojit se serverem. Zkus to znovu.',offline:'Server je nedostupný – hra se zatím ukládá jen do tohoto zařízení.',loggedAs:'Přihlášen jako {n}',logout:'Odhlásit',music:'Hudba',sfxL:'Zvuky',admT:'Administrace',admPlayers:'Kapitáni',admAct:'Aktivita',admRefresh:'Obnovit',admPreview:'Náhled hry',admPlay:'Hrát (testovací účet)',admNone:'Zatím žádní kapitáni.',admNoAct:'Zatím žádná aktivita.',admReset:'Reset hesla',admResetQ:'Vymazat heslo kapitána {n}? Při příštím přihlášení si nastaví nové.',admResetOk:'Heslo vymazáno. {n} si při přihlášení nastaví nové.',admLast:'naposledy',admNever:'ještě nehrál',admCodes:'kódy',admBack:'Zpět do administrace',admLoad:'Načítám…',fragT:'Úlomek aafébského kódu {n}/6',fragP:'Schovej si ho – na konci cesty se bude hodit.',frags:'Úlomky aafébského kódu',fragDrone:'Fragment hesla {n}/6',endGame:'Ukončit hru',playOn:'Hrát dál',statsT:'Tvoje cesta galaxií',stTime:'Čas ve hře',stEarned:'Vyděláno celkem',stWorth:'Jmění',stTrains:'Soupravy',stRails:'Plazmové dráhy',stGates:'Skokové brány',stFac:'Továrny',stTrades:'Prodeje v přístavech',stUnits:'Prodané zboží',stCt:'Splněné zakázky',stFix:'Opravené reaktory',stJumps:'Skoky hyperprostorem',stBases:'Dobyté pirátské základny',stBounty:'Sestřelení lupiči',units:'ks',statsP:'Galaxie je propojená. Děkuju, že jsi hrál.',pickSend:'Klepni na planetu, kam má jet.',pickRoute:'Klepej na planety v pořadí zastávek. Klepnutím znovu na první zastávku nebo tlačítkem Uložit trasu dokončíš.',pickTime:'Čas stojí, dokud nevybereš.',pickList:'Seznam',pickUndo:'Zpět',pickCancel:'Zrušit',pickGate:'Na bráně souprava nezastavuje – vyber planetu.',pickNC:'Sem zatím nevede žádná dráha.',sentTo:'{c} jede na {p}.',routeSet:'{c} má novou obchodní trasu.',pickNone:'Zatím žádné zastávky.',pickOther:'Do jiné soustavy: otevři galaxii (✦), klepni na soustavu a pak na planetu.',pickGal:'Klepni na soustavu, kam má jet.',pickMap:'Vybrat na mapě',ghostTxt:'Převodní uzly na planetě {p} zatím spí. Probudí se asi za {n}.',ghostSoon:'Převodní uzly na planetě {p} se právě probouzejí.',sleeps:'spí · {n}',wake:'Na planetě {p} se probudily převodní uzly!',faultT:'{c} ({s}): přehřátý reaktor! Souprava stojí.',blackout:'{c}: reaktor vypadl a část nákladu shořela.',fixed:'Reaktor stabilizován.',
 cNew:'Nová zakázka: {p} ({s}) chce {q}× {g}.',cDone:'Zakázka splněna! +{n} Cr',cFail:'Zakázka pro {p} propadla.',raided:'{c}: piráti ukradli půlku nákladu!',bounty:'Lupič sestřelen! Odměna +{n} Cr',loot:'Kořist z Tortugy: +{n} Cr',newTrain:'Souprava {c} vyjela z loděnice.',
 lossAlert:'⚠ Soustava {s} prodělává {n} Cr/min! Klepni sem a podívej se tam.',debt:'⚠ Jsi v minusu! Prodej náklad nebo nepotřebné soupravy.',
 yard:'Loděnice',makes:'Vyrábí',needs:'Potřebuje',stock:'sklad',goodH:'Zboží',buyH:'Koupíš za',sellH:'Prodáš za',cargoH:'Náklad',noTrainHere:'V přístavu teď nemáš žádnou soupravu. Ceny můžeš porovnávat i tak.',moreGoods:'Další zboží (dovoz)',
@@ -354,7 +357,7 @@ gEarn:'Earn {n} Cr in this system',gGates:'Build {n} jump gates (in total)',gFac
 sysDoneTag:'System complete',galaxy:'Galaxy',systems:'Systems',here:'Here',total:'Total',perMin:'/min',company:'Company',dockBtn:'Dock a train',
 pause:'Paused',resume:'Resume',menu:'Main menu',
 tooFar:'Too far – a plasma rail can never hold between these planets.',railExists:'There is already a plasma rail here.',noMoney:'Not enough credits for that.',railBuilt:'Plasma rail ignited (−{n} Cr)',
-unreach:'{c}: destination is not connected.',fragT:'Aaphebian code fragment {n}/6',fragP:'Keep it safe – you will need it at the end of the journey.',frags:'Aaphebian code fragments',fragDrone:'Code fragment {n}/6',endGame:'End the game',playOn:'Keep playing',statsT:'Your journey through the galaxy',stTime:'Time played',stEarned:'Total earned',stWorth:'Net worth',stTrains:'Trains',stRails:'Plasma rails',stGates:'Jump gates',stFac:'Factories',stTrades:'Sales in ports',stUnits:'Goods sold',stCt:'Contracts completed',stFix:'Reactors repaired',stJumps:'Hyperspace jumps',stBases:'Pirate bases taken',stBounty:'Raiders shot down',units:'u',statsP:'The galaxy is connected again. Thank you for playing.',pickSend:'Tap the planet it should go to.',pickRoute:'Tap planets in the order of the stops. Tap the first stop again or press Save route to finish.',pickTime:'Time is stopped while you choose.',pickList:'List',pickUndo:'Undo',pickCancel:'Cancel',pickGate:'Trains don\'t stop at gates – pick a planet.',pickNC:'No rail leads there yet.',sentTo:'{c} is heading to {p}.',routeSet:'{c} has a new trade route.',pickNone:'No stops yet.',pickOther:'Another system: open the galaxy (✦), tap the system, then the planet.',pickGal:'Tap the system it should go to.',pickMap:'Pick on the map',ghostTxt:'The conduit nodes on {p} are still asleep. They wake in about {n}.',ghostSoon:'The conduit nodes on {p} are waking up right now.',sleeps:'asleep · {n}',wake:'The conduit nodes on {p} have woken up!',faultT:'{c} ({s}): reactor overheating! The train has stopped.',blackout:'{c}: reactor failed and some cargo burned.',fixed:'Reactor stabilised.',
+unreach:'{c}: destination is not connected.',lgT:'Captain login',lgP:'Log in to your account. Your game is saved, so you can continue on any device.',rgT:'New captain',rgP:'Create your captain account. Remember your name and password well.',lgName:'Captain name',lgPass:'Password',lgPass2:'Password again',lgGo:'Log in',rgGo:'Create account',lgToReg:'No account? Create one',lgToLog:'Already have an account? Log in',lgWait:'Connecting to the server…',eNouser:'There is no captain with that name.',eBadpass:'Wrong password.',eExists:'Another captain already has that name.',eName:'The name must be 2–24 characters long.',ePass:'The password must be at least 4 characters long.',eMatch:'The passwords do not match.',eNet:'Could not reach the server. Please try again.',offline:'The server is unreachable – for now the game saves only on this device.',loggedAs:'Logged in as {n}',logout:'Log out',music:'Music',sfxL:'Sounds',admT:'Administration',admPlayers:'Captains',admAct:'Activity',admRefresh:'Refresh',admPreview:'Game preview',admPlay:'Play (test account)',admNone:'No captains yet.',admNoAct:'No activity yet.',admReset:'Reset password',admResetQ:'Clear the password of captain {n}? They will set a new one at the next login.',admResetOk:'Password cleared. {n} will set a new one at the next login.',admLast:'last',admNever:'has not played yet',admCodes:'codes',admBack:'Back to administration',admLoad:'Loading…',fragT:'Aaphebian code fragment {n}/6',fragP:'Keep it safe – you will need it at the end of the journey.',frags:'Aaphebian code fragments',fragDrone:'Code fragment {n}/6',endGame:'End the game',playOn:'Keep playing',statsT:'Your journey through the galaxy',stTime:'Time played',stEarned:'Total earned',stWorth:'Net worth',stTrains:'Trains',stRails:'Plasma rails',stGates:'Jump gates',stFac:'Factories',stTrades:'Sales in ports',stUnits:'Goods sold',stCt:'Contracts completed',stFix:'Reactors repaired',stJumps:'Hyperspace jumps',stBases:'Pirate bases taken',stBounty:'Raiders shot down',units:'u',statsP:'The galaxy is connected again. Thank you for playing.',pickSend:'Tap the planet it should go to.',pickRoute:'Tap planets in the order of the stops. Tap the first stop again or press Save route to finish.',pickTime:'Time is stopped while you choose.',pickList:'List',pickUndo:'Undo',pickCancel:'Cancel',pickGate:'Trains don\'t stop at gates – pick a planet.',pickNC:'No rail leads there yet.',sentTo:'{c} is heading to {p}.',routeSet:'{c} has a new trade route.',pickNone:'No stops yet.',pickOther:'Another system: open the galaxy (✦), tap the system, then the planet.',pickGal:'Tap the system it should go to.',pickMap:'Pick on the map',ghostTxt:'The conduit nodes on {p} are still asleep. They wake in about {n}.',ghostSoon:'The conduit nodes on {p} are waking up right now.',sleeps:'asleep · {n}',wake:'The conduit nodes on {p} have woken up!',faultT:'{c} ({s}): reactor overheating! The train has stopped.',blackout:'{c}: reactor failed and some cargo burned.',fixed:'Reactor stabilised.',
 cNew:'New contract: {p} ({s}) wants {q}× {g}.',cDone:'Contract fulfilled! +{n} Cr',cFail:'The contract for {p} expired.',raided:'{c}: pirates stole half the cargo!',bounty:'Raider shot down! Bounty +{n} Cr',loot:'Loot from Tortuga: +{n} Cr',newTrain:'Train {c} has left the shipyard.',
 lossAlert:'⚠ {s} is losing {n} Cr/min! Tap here to go there.',debt:'⚠ You are in the red! Sell cargo or trains you don\'t need.',
 yard:'Shipyard',makes:'Makes',needs:'Needs',stock:'stock',goodH:'Goods',buyH:'Buy for',sellH:'Sell for',cargoH:'Cargo',noTrainHere:'None of your trains is in port right now. You can still compare prices.',moreGoods:'More goods (imports)',
@@ -456,10 +459,11 @@ const laneTime=(a,b)=>Math.max(14,Math.round(Math.hypot(SYS[a].gx-SYS[b].gx,SYS[
 const sysR=k=>Math.max(...SYS[k].pl.map(p=>p.ring||0))+80;
 
 /* ======== Prefs & helpers ======== */
-const DEF={lang:'cs',boot:false,secret:false,vault:false,mute:false,vol:.8,speed:.5,seenHow:false};
-let save=(()=>{if(window.OR_PREVIEW)return {...DEF};try{return Object.assign({},DEF,JSON.parse(localStorage.getItem('orbitalRails')||'{}'))}catch(e){return {...DEF}}})();
-const store=()=>{if(window.OR_PREVIEW)return;try{localStorage.setItem('orbitalRails',JSON.stringify(save))}catch(e){}};
-const SAVEKEY='orbitalRailsGalaxy';
+const DEF={lang:'cs',boot:false,secret:false,vault:false,mute:false,vol:.8,mmute:false,mvol:.8,speed:.5,seenHow:false};
+let PKEY='orbitalRails';
+let save=(()=>{if(window.OR_PREVIEW)return {...DEF};try{return Object.assign({},DEF,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){return {...DEF}}})();
+const store=()=>{if(window.OR_PREVIEW)return;try{localStorage.setItem(PKEY,JSON.stringify(save));if(typeof cloudDirty==='function')cloudDirty()}catch(e){}};
+let SAVEKEY='orbitalRailsGalaxy';
 const TEST=location.hash==='#test';
 const L=k=>{const v=STR[save.lang][k];return v===undefined?(STR.en[k]??k):v};
 const F=(k,o)=>L(k).replace(/\{(\w)\}/g,(_,x)=>o[x]);
@@ -616,17 +620,17 @@ function makeMusic(ctx){
 /* ======== Music ======== */
 let MUS=null;
 function audioCtx(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended'&&!document.hidden)AC.resume()}catch(e){}return AC}
-['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(!save.mute)audioCtx()},{passive:true}));
+['pointerdown','keydown','touchend'].forEach(ev=>addEventListener(ev,()=>{if(!save.mute||!save.mmute)audioCtx()},{passive:true}));
 addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume()});
 function musicWant(){
-  if(save.mute||!AC||AC.state!=='running')return null;
+  if(save.mmute||!AC||AC.state!=='running')return null;
   if(document.body.classList.contains('storying'))return 'intro';
   const c=!M.hidden&&M.firstElementChild;if(c&&(c.classList.contains('w-msg')||c.classList.contains('w-hangar')))return 'intro';
   if(!G)return null;if(G.demo||G.mode==='menu')return 'galaxy';
   if(G.mode==='play')return G.view==='gal'?'galaxy':'sys'+G.cur;
   return null;
 }
-function musicTick(){const w=musicWant();if(!MUS){if(!w)return;MUS=makeMusic(AC);MUS.setVolume(save.vol)}
+function musicTick(){const w=musicWant();if(!MUS){if(!w)return;MUS=makeMusic(AC);MUS.setVolume(save.mvol)}
   if(w){if(MUS.playing!==w)MUS.play(w)}else if(MUS.playing)MUS.stop()}
 
 /* ======== Canvas ======== */
@@ -898,7 +902,7 @@ function update(dt){
       if(s.alert&&G.t-s.lastAlert>90){s.lastAlert=G.t;toast(F('lossAlert',{s:sname(k),n:fmt(-pm)}),'bad',()=>goSys(k));tip('loss');sfx.alarm()}}});
   G.flowAll=tot;
   if(G.cash<0&&G.t-(G.debtT||-1e9)>60){G.debtT=G.t;toast(L('debt'),'bad');tip('debt')}
-  G.sys.forEach((s,k)=>{if(s.unlocked&&!s.done&&goalState(k).every(x=>x.ok)){s.done=true;if(k<SYS.length-1)unlockSystem(k+1);G.q.push(()=>showSysDone(k));sfx.win();saveGame()}});
+  G.sys.forEach((s,k)=>{if(s.unlocked&&!s.done&&goalState(k).every(x=>x.ok)){s.done=true;if(k<SYS.length-1)unlockSystem(k+1);G.q.push(()=>showSysDone(k));sfx.win();saveGame();ev('Soustava splněna',sname(k)+' ('+(k+1)+'/'+SYS.length+')');cloudPush()}});
 }
 function goalState(k){
   const s=G.sys[k];
@@ -1167,7 +1171,7 @@ cv.addEventListener('pointerup',e=>{
 });
 cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch=null;pan=null;if(G){G.drag=null;G.hover=null;G.tapTrain=null}});
 let keyH=null,keyUpH=null;
-addEventListener('keydown',e=>{if(keyH){keyH(e);return}
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea'))return;if(keyH){keyH(e);return}
   if(G&&G.pick&&e.key==='Escape'&&!modalOpen()){endPick();return}
   if(G&&G.mode==='play'&&!modalOpen()){if(e.key==='Escape'||e.key==='p')openPause();if(e.key==='f')cycleSpeed();if(e.key===' '){e.preventDefault();toggleHold()}if(e.key==='g')G.view==='gal'?goSys(G.cur):goGal()}});
 addEventListener('keyup',e=>{if(keyUpH)keyUpH(e)});
@@ -1376,6 +1380,102 @@ function tipTick(dt){
   if(!tipCur){const i=tipQ.findIndex(q=>tipTarget(q).ok);if(i>=0){const q=tipQ.splice(i,1)[0];tipShow(q);tipPlace(q,tipTarget(q).r)}}
 }
 
+/* ======== Accounts & cloud saves (Google Sheet + Apps Script) ======== */
+const AUTHKEY='orbitalRailsAuth';
+let AUTH=null,IS_ADMIN=false,cloudQ=[],cloudChg=false,cloudBusy=false,cloudLast='';
+const online=()=>!!SERVER_URL&&!window.OR_PREVIEW&&!TEST;
+function cloudDirty(){cloudChg=true}
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const pwHash=(n,p)=>sha256(n.trim().toLowerCase()+':'+p+':orbital-rails');
+async function api(o){const r=await fetch(SERVER_URL,{method:'POST',body:JSON.stringify(o)});if(!r.ok)throw new Error('http '+r.status);return r.json()}
+function ev(type,detail=''){if(!online()||!AUTH)return;cloudQ.push([Date.now(),type,String(detail)]);cloudChg=true}
+function getAuth(){try{return JSON.parse(localStorage.getItem(AUTHKEY)||'null')}catch(e){return null}}
+function setAuth(a){AUTH=a;try{a?localStorage.setItem(AUTHKEY,JSON.stringify(a)):localStorage.removeItem(AUTHKEY)}catch(e){}}
+function useAccount(name){const k=name.trim().toLowerCase(),lang=save.lang;PKEY='orbitalRails:'+k;SAVEKEY='orbitalRailsGalaxy:'+k;
+  try{save=Object.assign({},DEF,JSON.parse(localStorage.getItem(PKEY)||'{}'))}catch(e){save={...DEF}}if(!localStorage.getItem(PKEY))save.lang=lang;document.documentElement.lang=save.lang}
+const localTs=()=>+(localStorage.getItem(SAVEKEY+':ts')||0);
+function blob(){return JSON.stringify({ts:localTs()||Date.now(),g:localStorage.getItem(SAVEKEY),p:save})}
+function applyCloud(data){if(!data)return;let d;try{d=JSON.parse(data)}catch(e){return}
+  if((d.ts||0)<=localTs())return;const lang=save.lang;
+  try{if(d.g)localStorage.setItem(SAVEKEY,d.g);else localStorage.removeItem(SAVEKEY);localStorage.setItem(SAVEKEY+':ts',String(d.ts));
+    save=Object.assign({},DEF,d.p||{});save.lang=save.lang||lang;localStorage.setItem(PKEY,JSON.stringify(save))}catch(e){}cloudLast=data}
+function summary(){let o=null;try{o=JSON.parse(localStorage.getItem(SAVEKEY)||'null')}catch(e){}
+  const codes=[save.boot,save.secret,o&&o.sys&&o.sys[5]&&o.sys[5].bd>0,save.vault].filter(Boolean).length;
+  return {time:o?Math.round(o.t/60)+' min':'0 min',cash:o?Math.round(o.cash):0,sys:o?o.sys.filter(s=>s.d).length+'/'+SYS.length:'0/'+SYS.length,codes:codes+'/4'}}
+async function cloudPush(beacon){
+  if(!online()||!AUTH||cloudBusy)return;const d=blob(),changed=d!==cloudLast;if(!changed&&!cloudQ.length)return;
+  const body={a:'save',n:AUTH.n,h:AUTH.h,d:changed?d:null,sum:summary(),ev:cloudQ.splice(0,50)};
+  if(beacon){const txt=JSON.stringify(body);if(txt.length<60000&&navigator.sendBeacon&&navigator.sendBeacon(SERVER_URL,new Blob([txt],{type:'text/plain'}))){cloudLast=d;cloudChg=false}else cloudQ.unshift(...body.ev);return}
+  cloudBusy=true;try{const r=await api(body);if(r.ok){cloudLast=d;cloudChg=false}else{cloudQ.unshift(...body.ev);if(r.err==='badpass'||r.err==='nouser')forceRelogin()}}catch(e){cloudQ.unshift(...body.ev)}cloudBusy=false}
+setInterval(()=>{if(cloudChg||cloudQ.length)cloudPush()},60000);
+addEventListener('visibilitychange',()=>{if(document.hidden){saveGame();cloudPush(true)}});
+addEventListener('pagehide',()=>{saveGame();cloudPush(true)});
+function forceRelogin(){setAuth(null);IS_ADMIN=false;if(G&&!G.demo&&G.mode==='play')G.mode='menu';openLogin(L('eBadpass'))}
+const ERRS={nouser:'eNouser',badpass:'eBadpass',exists:'eExists',name:'eName',pass:'ePass'};
+
+function startGameFlow(){if(IS_ADMIN&&!window.OR_ADMIN_PLAY)return openAdmin();if(save.boot||TEST)openMenu();else openCode('boot',()=>{save.boot=true;store();ev('Úvodní kód','vyluštěn');openMenu()},{logo:1,widget:'stars',title:L('bootT'),text:L('bootP')})}
+function boot(){
+  if(window.OR_PREVIEW)return openPreview();
+  if(!online())return startGameFlow();
+  const a=getAuth();if(!a)return openLogin();
+  modal(`<div class="logo">Orbital Rails</div><p class="tag">${esc(L('sub'))}</p><p class="sub" style="text-align:center;margin-top:18px">${esc(L('lgWait'))}</p>`);
+  doLogin(a.n,a.h,true).catch(()=>{AUTH=a;IS_ADMIN=a.n.toLowerCase()==='admin';useAccount(a.n);toast(L('offline'),'bad');startGameFlow()});
+}
+async function doLogin(n,h,auto){
+  const r=await api({a:'login',n,h});
+  if(!r.ok){if(auto){setAuth(null);openLogin(L(ERRS[r.err]||'eNet'));return}throw Object.assign(new Error('login'),{code:r.err})}
+  setAuth({n:r.name||n,h});IS_ADMIN=!!r.admin;useAccount(r.name||n);applyCloud(r.data);startGameFlow();
+}
+function openLogin(msg,reg){
+  if(G&&!G.demo)newGame({demo:true});showHud(false);
+  const card=modal(`<div class="logo">Orbital Rails</div><p class="tag">${esc(L('sub'))}</p>
+    <h2 style="margin-top:14px">${esc(L(reg?'rgT':'lgT'))}</h2><p class="sub">${esc(L(reg?'rgP':'lgP'))}</p>
+    <form id="lf" class="lform" autocomplete="on">
+      <label>${esc(L('lgName'))}<input class="inp" id="ln" name="username" autocomplete="username" maxlength="24" required></label>
+      <label>${esc(L('lgPass'))}<input class="inp" id="lp" type="password" name="password" autocomplete="${reg?'new-password':'current-password'}" required></label>
+      ${reg?`<label>${esc(L('lgPass2'))}<input class="inp" id="lp2" type="password" autocomplete="new-password" required></label>`:''}
+      <div class="cmsg" id="le" style="color:var(--red)">${msg?esc(msg):''}</div>
+      <button class="btn pri" id="lgo" type="submit" style="width:100%">${esc(L(reg?'rgGo':'lgGo'))}</button>
+    </form>
+    <button class="btn ghost" id="lsw" style="width:100%;margin-top:8px">${esc(L(reg?'lgToLog':'lgToReg'))}</button>${menuFoot()}`);
+  const $q=s=>card.querySelector(s),err=t=>{$q('#le').textContent=t;sfx.bad()};
+  setTimeout(()=>{const i=$q('#ln');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},50);
+  on(card,'#lsw',()=>openLogin('',!reg));bindFoot(card,()=>openLogin(msg,reg));
+  $q('#lf').onsubmit=async e=>{e.preventDefault();const n=$q('#ln').value.trim(),p=$q('#lp').value;
+    if(n.length<2||n.length>24)return err(L('eName'));if(p.length<4)return err(L('ePass'));if(reg&&p!==$q('#lp2').value)return err(L('eMatch'));
+    const b=$q('#lgo');b.disabled=true;b.textContent=L('lgWait');
+    try{const h=await pwHash(n,p);if(reg){const r=await api({a:'register',n,h});if(!r.ok)throw Object.assign(new Error('reg'),{code:r.err})}
+      sfx.ok();await doLogin(n,h,false)}
+    catch(x){b.disabled=false;b.textContent=L(reg?'rgGo':'lgGo');err(L(ERRS[x.code]||'eNet'))}};
+}
+function logout(){saveGame();cloudPush();setAuth(null);IS_ADMIN=false;window.OR_ADMIN_PLAY=0;PKEY='orbitalRails';SAVEKEY='orbitalRailsGalaxy';G=null;newGame({demo:true});openLogin()}
+function acctLine(){return online()&&AUTH?`<p class="sm" style="text-align:center;margin:12px 0 0">${esc(F('loggedAs',{n:AUTH.n}))} · <a href="#" id="lo" style="color:var(--cy)">${esc(L('logout'))}</a>${IS_ADMIN?` · <a href="#" id="adm" style="color:var(--gold)">${esc(L('admT'))}</a>`:''}</p>`:''}
+function bindAcct(card){const lo=card.querySelector('#lo');if(lo)lo.onclick=e=>{e.preventDefault();sfx.click();logout()};const ad=card.querySelector('#adm');if(ad)ad.onclick=e=>{e.preventDefault();sfx.click();window.OR_ADMIN_PLAY=0;if(G&&!G.demo&&G.mode==='play'){saveGame();G.mode='menu'}openAdmin()}}
+
+/* --- admin --- */
+let admTab='players',admData=null;
+const fmtDT=ms=>{if(!ms)return '—';const d=new Date(ms);return d.toLocaleDateString(save.lang==='cs'?'cs-CZ':'en-GB',{day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString(save.lang==='cs'?'cs-CZ':'en-GB',{hour:'2-digit',minute:'2-digit'})};
+async function openAdmin(refresh){
+  if(G&&!G.demo)newGame({demo:true});showHud(false);$('pvBtn').hidden=true;
+  const draw=()=>{const d=admData;
+    const body=!d?`<p class="sub">${esc(L('admLoad'))}</p>`:admTab==='players'?(d.players.length?d.players.map(p=>`<div class="li"><span><b>${esc(String(p.n))}</b><br><small>${p.last?esc(L('admLast'))+' '+fmtDT(p.last):esc(L('admNever'))} · ${esc(String(p.time||'0 min'))} · ${esc(L('systems'))} ${esc(String(p.sys||'0/7'))} · ${esc(L('admCodes'))} ${esc(String(p.codes||'0/4'))}${p.cash!==''&&p.cash!=null?' · '+fmt(+p.cash||0)+' Cr':''}</small></span><button class="btn ghost" data-rs="${esc(String(p.n))}">${esc(L('admReset'))}</button></div>`).join(''):`<p class="sub">${esc(L('admNone'))}</p>`)
+      :(d.activity.length?d.activity.map(a=>`<div class="li"><span><small>${fmtDT(a[0])}</small> · <b>${esc(String(a[1]))}</b> – ${esc(String(a[2]))}${a[3]?` <small>(${esc(String(a[3]))})</small>`:''}</span></div>`).join(''):`<p class="sub">${esc(L('admNoAct'))}</p>`);
+    const card=modal(`<h2>${esc(L('admT'))}</h2><p class="sub">${esc(F('loggedAs',{n:'admin'}))}</p>
+      <div class="row" style="margin-bottom:10px"><button class="btn${admTab==='players'?' pri':''}" id="tp">${esc(L('admPlayers'))}</button><button class="btn${admTab==='act'?' pri':''}" id="ta">${esc(L('admAct'))}</button><button class="btn ghost" id="rf" style="flex:none">↻ ${esc(L('admRefresh'))}</button></div>
+      <div class="admbox">${body}</div>
+      <div class="row" style="margin-top:12px"><button class="btn gold" id="pv">👁 ${esc(L('admPreview'))}</button><button class="btn" id="pl">▶ ${esc(L('admPlay'))}</button></div>
+      <button class="btn ghost" id="lo2" style="width:100%;margin-top:8px">${esc(L('logout'))}</button>${menuFoot()}`,'wide');
+    on(card,'#tp',()=>{admTab='players';draw()});on(card,'#ta',()=>{admTab='act';draw()});on(card,'#rf',()=>load());
+    on(card,'#pv',()=>{window.OR_PREVIEW=1;window.OR_ADMIN_VIEW=1;openPreview()});
+    on(card,'#pl',()=>{window.OR_ADMIN_PLAY=1;startGameFlow()});on(card,'#lo2',logout);bindFoot(card,draw);
+    on(card,'[data-rs]',(e,b)=>{const n=b.dataset.rs;const c2=modal(`<h2>${esc(L('admReset'))}</h2><p class="sub">${esc(F('admResetQ',{n}))}</p><div class="row"><button class="btn ghost" id="no">${esc(L('no'))}</button><button class="btn warn" id="yes">${esc(L('yes'))}</button></div>`);
+      on(c2,'#no',draw);on(c2,'#yes',async()=>{try{const r=await api({a:'reset',n:AUTH.n,h:AUTH.h,target:n});toast(r.ok?F('admResetOk',{n}):L('eNet'),r.ok?'good':'bad')}catch(x){toast(L('eNet'),'bad')}load()})})};
+  const load=async()=>{admData=null;draw();try{const r=await api({a:'admin',n:AUTH.n,h:AUTH.h});if(r.ok)admData=r;else admData={players:[],activity:[]}}catch(e){admData={players:[],activity:[]};toast(L('eNet'),'bad')}draw()};
+  if(!online()||!AUTH){admData={players:[],activity:[]};draw();return}
+  if(refresh!==false||!admData)load();else draw();
+}
+function leaveAdminPreview(){window.OR_PREVIEW=0;window.OR_ADMIN_VIEW=0;$('pvBtn').hidden=true;$('story').hidden=true;document.body.classList.remove('storying');whiteOff();useAccount(AUTH.n);openAdmin(false)}
+
 /* ======== Modals ======== */
 const M=$('modal');const modalOpen=()=>!M.hidden;
 function modal(html,cls=''){
@@ -1467,16 +1567,21 @@ function openCode(key,done,opt={}){
 const FLAG_CZ='<svg viewBox="0 0 30 20" width="30" height="20" aria-hidden="true"><rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0L15 10L0 20Z" fill="#11457e"/></svg>';
 const FLAG_UK='<svg viewBox="0 0 60 30" width="30" height="15" aria-hidden="true"><clipPath id="ukS"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="ukT"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukS)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukT)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>';
 const SND_ICON=m=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" fill-opacity=".2"/>${m?'<path d="M2 3l20 18" stroke="#ff6b80" stroke-width="2.4"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 5.5a9 9 0 0 1 0 13"/>'}</svg>`;
+const MUS_ICON=m=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor" fill-opacity=".25"/><circle cx="17" cy="16" r="3" fill="currentColor" fill-opacity=".25"/>${m?'<path d="M2 3l20 18" stroke="#ff6b80" stroke-width="2.4"/>':''}</svg>`;
 function menuFoot(){
   return `<div class="mfoot"><div class="langpill" role="group" aria-label="Jazyk / Language"><button data-lang="cs" class="${save.lang==='cs'?'on':''}" aria-label="Čeština" title="Čeština">${FLAG_CZ}</button><button data-lang="en" class="${save.lang==='en'?'on':''}" aria-label="English" title="English">${FLAG_UK}</button></div>
-    <div class="volw"><input type="range" id="vl" min="0" max="1" step="0.05" value="${save.mute?0:save.vol}" aria-label="${esc(L('volume'))}" title="${esc(L('volume'))}"><button class="ib snd${save.mute?' off':''}" id="ss" aria-label="${esc(L('sound'))}: ${esc(L(save.mute?'off':'on'))}" title="${esc(L('sound'))}: ${esc(L(save.mute?'off':'on'))}">${SND_ICON(save.mute)}</button></div></div>`;
+    <div class="vols"><div class="volw"><button class="ib snd${save.mute?' off':''}" id="ss" aria-label="${esc(L('sfxL'))}" title="${esc(L('sfxL'))}">${SND_ICON(save.mute)}</button><input type="range" id="vl" min="0" max="1" step="0.05" value="${save.mute?0:save.vol}" aria-label="${esc(L('sfxL'))}" title="${esc(L('sfxL'))}"></div>
+    <div class="volw"><button class="ib snd${save.mmute?' off':''}" id="sm" aria-label="${esc(L('music'))}" title="${esc(L('music'))}">${MUS_ICON(save.mmute)}</button><input type="range" id="vm" min="0" max="1" step="0.05" value="${save.mmute?0:save.mvol}" aria-label="${esc(L('music'))}" title="${esc(L('music'))}"></div></div></div>`;
 }
 function bindFoot(card,reopen){
   on(card,'[data-lang]',(e,b)=>{if(b.dataset.lang!==save.lang)setLang();reopen()});
-  on(card,'#ss',()=>{save.mute=!save.mute;if(!save.mute&&save.vol<.05)save.vol=.8;store();if(!save.mute){audioCtx();sfx.click()}reopen()});
-  const vl=card.querySelector('#vl');if(vl){const ss=card.querySelector('#ss');
-    vl.oninput=()=>{const v=+vl.value;save.vol=v;const m=v<.03;if(m!==save.mute){save.mute=m;ss.classList.toggle('off',m);ss.innerHTML=SND_ICON(m)}if(!m)audioCtx();if(MUS)MUS.setVolume(v)};
-    vl.onchange=()=>{store();if(!save.mute)sfx.click()}}
+  const pair=(btn,inp,mk,vk,icon,onVol)=>{const b=card.querySelector(btn),r=card.querySelector(inp);if(!b||!r)return;
+    const paint=()=>{b.classList.toggle('off',save[mk]);b.innerHTML=icon(save[mk]);r.value=save[mk]?0:save[vk]};
+    b.onclick=()=>{save[mk]=!save[mk];if(!save[mk]&&save[vk]<.05)save[vk]=.8;store();if(!save[mk])audioCtx();paint();onVol();if(!save.mute)sfx.click()};
+    r.oninput=()=>{const v=+r.value;save[vk]=Math.max(v,0);const m=v<.03;if(m!==save[mk]){save[mk]=m;b.classList.toggle('off',m);b.innerHTML=icon(m)}if(!m)audioCtx();onVol()};
+    r.onchange=()=>{store();if(!save.mute)sfx.click()}};
+  pair('#ss','#vl','mute','vol',SND_ICON,()=>{});
+  pair('#sm','#vm','mmute','mvol',MUS_ICON,()=>{if(MUS)MUS.setVolume(save.mvol)});
 }
 function saveInfo(){try{const o=JSON.parse(localStorage.getItem(SAVEKEY)||'null');if(!o)return null;return {sys:o.sys.filter(s=>s.u).length,cash:o.cash,t:o.t}}catch(e){return null}}
 function openMenu(){
@@ -1490,7 +1595,7 @@ function openMenu(){
     <button class="btn${inf?'':' pri'}" id="ng">${esc(L('newGame'))}</button>
     <div class="row"><button class="btn" id="sy">${esc(L('story'))}</button><button class="btn" id="hw">${esc(L('how'))}</button></div>
     ${save.vault?`<button class="btn gold" id="rm">♥ ${esc(L('readMsg'))}</button>`:''}
-    </div>${menuFoot()}`);
+    </div>${acctLine()}${menuFoot()}`);bindAcct(card);
   on(card,'#ct',()=>{closeModal();if(G&&!G.demo&&G.mode==='menu'){G.mode='play';G.hold=true;showHud(true);G.hudKey=G.chipsKey=''}else if(loadGame()){showHud(true)}else startNew()});
   on(card,'#ng',()=>{if(inf){const c2=modal(`<h2>${esc(L('newGame'))}</h2><p class="sub">${esc(L('newGameQ'))}</p><div class="row"><button class="btn ghost" id="no">${esc(L('no'))}</button><button class="btn warn" id="yes">${esc(L('yes'))}</button></div>`);
       on(c2,'#no',openMenu);on(c2,'#yes',()=>{try{localStorage.removeItem(SAVEKEY)}catch(e){}G=null;begin()})}else begin()});
@@ -1513,7 +1618,7 @@ function openStory(key,done){
   keyH=e=>{if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();next()}else if(e.key==='Escape')fin()};
   show();
 }
-function startNew(){fireworks=[];newGame();showHud(true);$('toasts').innerHTML='';goSys(0);G.fade=1;tutStep(1);for(const k of ['hud','planet','chips','cash','time','menu','coBtn'])tip(k);saveGame()}
+function startNew(){ev('Nová hra');fireworks=[];newGame();showHud(true);$('toasts').innerHTML='';goSys(0);G.fade=1;tutStep(1);for(const k of ['hud','planet','chips','cash','time','menu','coBtn'])tip(k);saveGame()}
 function setLang(){save.lang=save.lang==='cs'?'en':'cs';store();document.documentElement.lang=save.lang;if(G){G.hudKey=G.chipsKey='';for(const t of G.trains)if(t.gold)t.name=save.lang==='cs'?'Zlatý šíp':'Golden Arrow'}if(coachKey)coach(coachKey,true);tipsRelang()}
 function openPause(){
   const card=modal(`<h2>${esc(L('pause'))}</h2><p class="sub">${esc(L('time'))} ${Math.floor(G.t/60)}:${String(Math.floor(G.t%60)).padStart(2,'0')}</p>${G.sys.some((q,j)=>j<6&&q.done)?`<div class="li" style="margin-bottom:10px"><span>${esc(L('frags'))}</span><b class="fragrow">${fragStr()}</b></div>`:''}
@@ -1996,20 +2101,20 @@ function openBase(b){
         setTimeout(()=>openCode(key,ok3=>{if(ok3)destroyBase(b);else raidFail(b)},{cancel:1,timer:45,title:L('codeT'),text:L('codeP')}),50)})})});
   escClose();
 }
-function raidFail(b){b.cool=G.t+90;toast(L('raidFail'),'bad');sfx.bad();G.raiders.push({sys:b.sys,x:b.x,y:b.y,vx:0,vy:0,life:45,state:'hunt'})}
-function destroyBase(b){
+function raidFail(b){ev('Útok na Tortugu nevyšel');b.cool=G.t+90;toast(L('raidFail'),'bad');sfx.bad();G.raiders.push({sys:b.sys,x:b.x,y:b.y,vx:0,vy:0,life:45,state:'hunt'})}
+function destroyBase(b){ev('Tortuga dobyta','kód 270300');
   const s=G.sys[b.sys];boom(b.x,b.y,'#ff3b5c',30,b.sys);boom(b.x,b.y,'#ffd34d',30,b.sys);G.bases=G.bases.filter(x=>x!==b);G.raiders=G.raiders.filter(r=>r.sys!==b.sys);s.basesDown++;
   const loot=3000+1000*s.basesDown;G.cash+=loot;led(b.sys,loot);toast(L('baseDown'),'good');toast(F('loot',{n:fmt(loot)}),'gold');sfx.win();
   const P=SYS[b.sys].pirates;if(P&&P.respawn)s.nextBase=s.clk+P.respawn;saveGame();
 }
 function openSecret(){
-  openCode('secret',ok=>{if(!ok)return;const g=G.signal;if(!g)return;save.secret=true;store();G.signal=null;
+  openCode('secret',ok=>{if(!ok)return;const g=G.signal;if(!g)return;save.secret=true;ev('Stará stanice nalezena','kód 060715');store();G.signal=null;
     const p=mkPlanet({sys:g.sys,gold:1,r:g.r,ph:g.ph,hue:45});rebuildAdj();spawnTrain(p,true);coach('secretOk');boom(g.x,g.y,'#ffd34d',40,g.sys);saveGame()},
     {cancel:1,widget:'pulse',title:L('secretT'),text:L('secretP')});
 }
 function whiteOn(){$('white').classList.add('on')}
 function whiteOff(){$('white').classList.remove('on')}
-function openVault(){openCode('vault',ok=>{if(ok){save.vault=true;store();whiteOn();setTimeout(()=>openStory('storyOut',showMessage),2700)}},{cancel:1,title:L('vaultT'),text:L('vaultP')})}
+function openVault(){openCode('vault',ok=>{if(ok){save.vault=true;ev('Aafébská schránka otevřena','konec příběhu');store();cloudPush();whiteOn();setTimeout(()=>openStory('storyOut',showMessage),2700)}},{cancel:1,title:L('vaultT'),text:L('vaultP')})}
 let fwTimer=0;
 function showMessage(){
   clearInterval(fwTimer);whiteOn();
@@ -2017,7 +2122,7 @@ function showMessage(){
   const card=modal(`<h2>${esc(L('msgT'))}</h2><div class="msg">${esc(MESSAGE[save.lang])}</div>
     ${inGame?`<div class="row"><button class="btn" id="eg">${esc(L('endGame'))}</button><button class="btn pri" id="po">${esc(L('playOn'))}</button></div>`:`<button class="btn pri" id="mn" style="width:100%">${esc(L('back'))}</button>`}`,'w-msg light');
   on(card,'#po',()=>{whiteOff();closeModal();toast(L('freeplay'),'good')});
-  on(card,'#eg',openStats);
+  on(card,'#eg',()=>{ev('Konec hry','statistiky');openStats()});
   on(card,'#mn',()=>{whiteOff();if(window.OR_PREVIEW)openPreview();else openMenu()});
 }
 function openStats(){
@@ -2042,7 +2147,7 @@ function saveGame(){
     trains:G.trains.map(t=>({id:t.id,name:t.name,col:t.col,gold:t.gold,at:t.at,to:t.to,p:t.p,jt:t.jt,state:t.state,dwell:t.dwell,tick:t.tick,cap:t.cap,tur:t.tur,eng:t.eng,cargo:t.cargo,route:t.route,ri:t.ri,dest:t.dest,fault:t.fault,dark:t.dark})),
     ct:G.contracts.map(c=>({p:c.p.id,g:c.g,q:c.q,d:c.d,reward:c.reward,left:c.left,tot:c.tot})),
     bases:G.bases.map(b=>({sys:b.sys,r:b.r,w:b.w,ph:b.ph,born:b.born,cool:b.cool||0})),signal:G.signal?{sys:G.signal.sys,r:G.signal.r,w:G.signal.w,ph:G.signal.ph}:null};
-    localStorage.setItem(SAVEKEY,JSON.stringify(o))}catch(e){}
+    localStorage.setItem(SAVEKEY,JSON.stringify(o));localStorage.setItem(SAVEKEY+':ts',String(Date.now()));cloudDirty()}catch(e){}
 }
 function loadGame(){
   let o;try{o=JSON.parse(localStorage.getItem(SAVEKEY)||'null')}catch(e){o=null}if(!o||o.v!==1)return false;
@@ -2096,10 +2201,10 @@ function openPreview(){
     ['final',cs?'Finále: Aafébská schránka, konec příběhu a zpráva':'Finale: Aaphebian chest, story ending and message'],['msg',cs?'Jen závěrečná zpráva':'Final message only'],['stats',cs?'Statistiky na konci hry':'End-of-game stats']];
   const card=modal(`<div class="logo" style="font-size:34px">Orbital Rails</div><h2 style="margin-top:8px">${cs?'Náhled hry':'Game preview'}</h2>
     <p class="sub">${cs?'Klepni na krok a podívej se na něj bez hraní. Tlačítkem „Náhled“ vpravo nahoře se sem kdykoli vrátíš. Nic se tu neukládá, takže to neovlivní jeho hru.':'Tap a step to see it without playing. The “Preview” button at the top right brings you back any time. Nothing is saved here, so it won\'t affect his game.'}</p>
-    <div class="pl">${items.map(([k,n])=>`<button data-pv="${k}">${esc(n)}</button>`).join('')}</div>
+    ${window.OR_ADMIN_VIEW?`<button class="btn gold" id="pvA" style="width:100%;margin-bottom:10px">⚙ ${esc(L('admBack'))}</button>`:''}<div class="pl">${items.map(([k,n])=>`<button data-pv="${k}">${esc(n)}</button>`).join('')}</div>
     <p class="sm" style="margin:0 0 12px">${cs?'Kódy':'Codes'}: ${cs?'start':'start'} 200299 · Tortuga 270300 · ${esc(L('oldSt'))} 060715 · ${cs?'schránka':'chest'} 130822</p>
     ${menuFoot()}`,'wide');
-  on(card,'[data-pv]',(e,b)=>pvGo(b.dataset.pv));bindFoot(card,openPreview);
+  on(card,'[data-pv]',(e,b)=>pvGo(b.dataset.pv));on(card,'#pvA',leaveAdminPreview);bindFoot(card,openPreview);
 }
 function pvGo(k){
   save.tips=[];closeModal();whiteOff();$('pvBtn').hidden=false;$('coach').hidden=true;$('toasts').innerHTML='';
@@ -2141,7 +2246,7 @@ function frame(now){
   render();requestAnimationFrame(frame);
 }
 resize();newGame({demo:true});
-if(window.OR_PREVIEW)openPreview();else if(save.boot||TEST)openMenu();else openCode('boot',()=>{save.boot=true;store();openMenu()},{logo:1,widget:'stars',title:L('bootT'),text:L('bootP')});
+boot();
 requestAnimationFrame(frame);
 window.__OR={get G(){return G},startPick,pickAt,endPick,ghosts,setZ:z=>{Z=z;fit();clampPan()},w2s:(x,y)=>w2s(x,y),get MUS(){return MUS},get AC(){return AC},showSysDone,openVault,update,w2s,galXY,tryRail,minDist,price,autoTrade,spawnTrain,openPlanet,openTrain,openRoute,openCompany,openGate,openReactor,openDock,openBase,openSecret,openHow,
   tip,tipClear,openWorkshop,worth,railCost,trainCost,facCost,gateCost,goalState,destroyBase,goSys,goGal,saveGame,loadGame,startNew,unlockSystem,rebuildAdj,laneOpen,sysOfT,costTo};
